@@ -287,3 +287,20 @@
 - **验证**：3 URL + 2 cover.jpg + sitemap 均 200；sitemap 含 3 条 lastmod=2026-11-25。
 - **回填**：F14/F15/F75=11.25（cells-set 带 number_format @ 保尾零），A14/A15/A75=完整 URL（cells-set），逐格读回核对无误（revision 417）。
 - **飞书**：bot 身份推送当日 URL 清单给程静（open_id ou_f03eaff539ac11b035b93197e723ef45）。
+
+## 2026-11-29（3 篇，blog×2 + video-tutorial×1）
+
+| slug | 类型 | 嵌入关键词（B列） | 状态码 | F栏 | A栏URL | G栏状态 | 封面图 |
+|---|---|---|---|---|---|---|---|
+| free-beginner-piano-sheet-music-for-adults | blog | note sheets for piano free, easy piano sheet, free piano sheet music for beginners, piano sheet, piano music sheet, piano sheets for beginners, free note sheets piano（第35行主词 + 36-41行6条补充词） | 200 | 11.29 ✓ | 完整URL ✓ | 已发布 ✓ | cover.jpg 191.5KB，size_ok/bytes_ok=True，inpaint去水印 |
+| who-invented-the-piano | blog | who invented the piano, who invented pianoforte, who invented the first piano, who created the piano, who made a piano, why was piano invented（6个） | 200 | 11.29 ✓ | 完整URL ✓ | 已发布 ✓ | cover.jpg 179.2KB，size_ok/bytes_ok=True，inpaint去水印 |
+| how-to-play-mary-had-a-little-lamb-on-piano | video-tutorial | how to play mary had a little lamb on piano（标题/H1/desc/keywords/steps 自然覆盖） | 200 | 11.29 ✓ | 完整URL ✓ | 已发布 ✓ | 不需要（video-tutorial 类型） |
+
+- **筛表**：MGo4JP 中 E=11.29 且 F 空的主行 = 第35行(blog，含 36-41 补充关键词) + 第66行(blog) + 第77行(video-tutorial)。第77行 A 列误写 `/blog/`，按 H 列落地真实 `/video-tutorial/` 路径。
+- **正文**：新建 `_free_beginner_piano_sheet_music_body.html` / `_who_invented_the_piano_body.html`（Article+FAQPage+BreadcrumbList schema、canonical/meta/keywords、作者 Alice Baker）；Mary Had a Little Lamb 用分步教学 + VideoObject + Article + BreadcrumbList。
+- **封面**：2 篇 blog 均 ImageGen 底图（主题：初学琴谱/古钢琴）+ make_cover.py 叠字，`--inpaint 1070,725,1200,800` 擦除右下角 AI生成/WORK BUDDY 水印；首版琴谱封面标题截断，缩短后重生成，目检文字清晰无截断。
+- **FIRST_PUBLISHED**：新增 3 条，均 2026-11-29。
+- **push**：首次 commit cd9ce8d 因临时 push 脚本被 `git add -A` 扫入触发 GitHub secret scanning（GH013）拒绝；脚本已在本地删除并 amend 为 f946d32（17 files changed），改从仓库外临时脚本执行后 push 成功（493bdbb..f946d32 → main）。
+- **验证**：30 秒后 3 URL + 2 cover.jpg + sitemap 均 200；sitemap 含 3 条 lastmod=2026-11-29。
+- **回填**：F35/F66/F77=11.29（cells-set number_format @ 保尾零），A35/A66/A77=完整 URL，G35/G66/G77=已发布；`--writes` 一次批量 9 格，revision 430，三行 A:G 读回核对无误。
+- **飞书**：bot 身份推送当日 3 条完整 URL 给程静（open_id ou_f03eaff539ac11b035b93197e723ef45）。
