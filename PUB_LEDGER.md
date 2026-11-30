@@ -335,3 +335,12 @@
 - **令牌**：用户 11-27 换新 PAT，11-30 验证 GitHub API 200 后用新令牌 push。
 - **push**：commit `6053175`（d1d05e0..6053175 → main，55 files changed）；push 脚本放仓库外，输出过滤 token。
 - **验证**：浏览器 UA 下工具页/JS/sitemap/首页均 200（Python 默认 UA 被 Cloudflare 403，属正常 UA 拦截，非故障）。
+
+## 2026-11-30（界面调整：advice 提交表单）
+
+- **需求**：首页 CTA band（`Your next piano lesson starts here`）与 FAQ 详情页 CTA band（`Have another question`）改为用户可主动提交 advice 的表单；配色沿用渐变紫金，文案/布局参考 solfegonline 的 "Tell me what's missing" 卡片。
+- **实现**：build.py 新增可复用 `advice_form()`（标题 `Tell us what's missing`、`YOUR ADVICE` textarea、`EMAIL – OPTIONAL` input、Send 按钮、底部说明），替换首页 1 处 + FAQ 详情页 11 处（build_faq_detail 与 build_faq_article 两类）。其余 CTA（blog/video 列表与详情）不动。
+- **提交机制**：静态站无后端，沿用 Contact 页 mailto fallback（main.js 给 `.advice-form` 加 submit handler，拼 subject=Bigloong advice + body 发往 contact@bigloong.net）。零第三方依赖。
+- **配色/缓存**：CSS 新增 advice-* 块（渐变紫金 band + 白卡 + 大写小字 label），main.js/style.css 变更后版本号自动更新（main.js?v=d947dd12 / style.css?v=6dec7b29）。
+- **push**：commit `d79bef2`（6053175..d79bef2 → main）；push 脚本放仓库外，输出过滤 token。
+- **验证**：浏览器 UA 下首页/2 类 FAQ 详情页均 200 且含 advice-card；main.js/style.css 200。旧 CTA 文案在 faq/ 下清零。

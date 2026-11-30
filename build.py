@@ -1781,10 +1781,15 @@ def build_metronome():
         f'<div class="faq-a"><p>{a}</p></div></div>' for q, a in faqs
     )
     body = f'''<main class="met-body">
-<section class="page-intro met-intro"><div class="wrap">
-  <span class="eyebrow">Practice tool</span>
-  <h1>Free Online Metronome for Piano</h1>
-  <p class="lede">Keep a steady pulse while you practise. Set any tempo, choose your time signature and let this digital metronome click the beat for you. No sign-up, no download, entirely free.</p>
+<section class="page-intro met-hero"><div class="wrap met-hero-grid">
+  <div class="met-hero-copy">
+    <span class="eyebrow">Practice tool</span>
+    <h1>Free Online Metronome for Piano</h1>
+    <p class="lede">Keep a steady pulse while you practise. Set any tempo, choose your time signature and let this digital metronome click the beat for you. No sign-up, no download, entirely free.</p>
+  </div>
+  <div class="met-hero-visual">
+    <img src="{img_ver('/assets/img/metronome/metronome-demo.gif')}" alt="The Bigloong online metronome being set to a new tempo and started" width="600" height="420">
+  </div>
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
@@ -1799,6 +1804,10 @@ def build_metronome():
     <div class="met-beats" id="beatDots"></div>
   </div>
   <div class="met-controls">
+    <div class="met-actions">
+      <button type="button" class="btn met-play" id="playBtn">Start</button>
+      <button type="button" class="btn met-tap" id="tapBtn">Tap tempo</button>
+    </div>
     <input type="range" class="met-slider" id="bpmRange" min="20" max="260" value="100" aria-label="Tempo in beats per minute">
     <div class="met-presets" id="tempoPresets">{preset_html}</div>
     <div class="met-grid">
@@ -1808,10 +1817,6 @@ def build_metronome():
       <div class="met-field"><label for="volumeRange">Volume</label><div class="met-vol"><input type="range" id="volumeRange" min="0" max="100" value="70" aria-label="Volume"></div></div>
       <div class="met-field"><label for="timerMin">Practice timer (minutes, optional)</label><input type="number" id="timerMin" min="1" max="180" step="1" placeholder="e.g. 10"></div>
       <div class="met-field"><label>Accent the first beat</label><div class="met-check"><input type="checkbox" id="accentChk" checked><label for="accentChk">Emphasise beat 1 of each bar</label></div></div>
-    </div>
-    <div class="met-actions">
-      <button type="button" class="btn met-play" id="playBtn">Start</button>
-      <button type="button" class="btn met-tap" id="tapBtn">Tap tempo</button>
     </div>
     <p class="met-hint">Tip: press Space to start or stop, and T to tap a tempo.</p>
     <p class="met-timer-info" id="timerInfo"></p>
