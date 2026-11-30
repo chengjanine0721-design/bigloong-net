@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=76fa4769">
+<link rel="stylesheet" href="/assets/css/style.css?v=6dec7b29">
 
 </head>
 <body>
@@ -177,14 +177,22 @@
   <div style="text-align:center;margin-top:32px"><a href="/faq/" class="btn btn-ghost">All frequently asked questions</a></div>
 </div></section>
 
-<div class="section"><div class="cta-band">
-  <h2>Your next piano lesson starts here</h2>
-  <p>Pick a guide, find your answer and get back to the keyboard with confidence.</p>
-  <div class="actions">
-    <a href="/blog/" class="btn btn-primary">Explore guides</a>
-    <a href="/contact-us/" class="btn btn-ghost">Get in touch</a>
-  </div>
-</div></div>
+<div class="section"><div class="advice-band"><div class="advice-card">
+  <h2>Tell us what's missing</h2>
+  <p class="advice-intro">A guide you wish we wrote, a question we did not answer, or a suggestion to make Bigloong better &mdash; all useful. No sign-in needed, and an email only if you want a reply.</p>
+  <form class="advice-form" novalidate>
+    <div class="advice-field">
+      <label for="adviceMsg">YOUR ADVICE</label>
+      <textarea id="adviceMsg" name="message" placeholder="What happened, or what would help?" required></textarea>
+    </div>
+    <div class="advice-field">
+      <label for="adviceEmail">EMAIL &ndash; OPTIONAL</label>
+      <input id="adviceEmail" name="email" type="email" placeholder="you@example.com">
+    </div>
+    <button type="submit" class="btn btn-primary advice-send">Send advice <span>&rarr;</span></button>
+    <p class="advice-note">Opens in your email app and goes straight to us. Nothing is stored on this site, and we read every message.</p>
+  </form>
+</div></div></div>
 </main><footer class="site-footer"><div class="wrap">
 <div class="footer-grid">
   <div class="footer-brand">
@@ -218,6 +226,6 @@
   <span>Questions? Email us at <a href="mailto:contact@bigloong.net">contact@bigloong.net</a>.</span>
 </div>
 </div></footer>
-<script src="/assets/js/main.js?v=e10db764"></script>
+<script src="/assets/js/main.js?v=d947dd12"></script>
 </body>
 </html>

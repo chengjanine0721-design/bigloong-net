@@ -320,3 +320,18 @@
 - **验证**：30 秒后 2 URL + cover.jpg + sitemap 均 200；线上 sitemap 含 2 条 lastmod=2026-11-30。
 - **回填**：F59/F67=11.30（cells-set number_format @ 保尾零），A59/A67=完整 URL，G59/G67=已发布；`--writes` 一次批量 6 格，revision 431，两行 A:G 读回核对无误。
 - **飞书**：bot 身份推送当日 2 条完整 URL 给程静（open_id ou_f03eaff539ac11b035b93197e723ef45）。
+
+## 2026-11-30（工具页 ×1）
+
+| slug | 类型 | 嵌入关键词 | 状态码 | 封面 |
+|---|---|---|---|---|
+| free-online-metronome-for-piano | tool | online metronome, tempo music, online metronome free, digital metronome, piano metronome, metronome for rhythm, metronome clicker, metronome for piano（8 词全覆盖，H1/lede/正文/FAQ/table/keywords 自然嵌入） | 200 | 不需要（工具页） |
+
+- **需求**：在 /tool/free-online-metronome-for-piano 发布免费在线钢琴节拍器工具页，参考 metronome-online.com / imusic-school / metronomeonline.com。
+- **工具实现**：新建 `assets/js/metronome.js`，Web Audio API look-ahead scheduler（25ms tick / 0.12s 预排）精准无漂移；BPM 20-260 滑块+±按钮+预设（Largo/Andante/Moderato/Allegro/Presto）+TAP 测速；拍号 1-12、分音（quarter/eighth/triplet/sixteenth/shuffle）、首拍重音开关、3 种音色（click/wood/beep）、音量、练习计时器、节拍圆点视觉、空格/T 快捷键。
+- **页面**：build.py 新增 `build_metronome()`，输出 tool/<slug>/index.html；WebApplication+FAQPage 风格 JSON-LD（WebApplication + BreadcrumbList）、canonical/keywords/og；含使用指南+意大利速度术语表+4 条 FAQ 手风琴。
+- **全站接入**：header「More」下拉 + footer「Learn」列加工具入口；CSS 新增 met-* 样式块；CSS/JS 版本号因文件变更自动更新，全站 HTML 重新生成。
+- **FIRST_PUBLISHED** 新增 `/tool/free-online-metronome-for-piano/`: 2026-11-30；`_sitemap_priority` 把 /tool/ 归入 0.6；build_sitemap urls 加工具页。sitemap 现 40 条。
+- **令牌**：用户 11-27 换新 PAT，11-30 验证 GitHub API 200 后用新令牌 push。
+- **push**：commit `6053175`（d1d05e0..6053175 → main，55 files changed）；push 脚本放仓库外，输出过滤 token。
+- **验证**：浏览器 UA 下工具页/JS/sitemap/首页均 200（Python 默认 UA 被 Cloudflare 403，属正常 UA 拦截，非故障）。

@@ -1249,14 +1249,7 @@ def build_home():
   <div style="text-align:center;margin-top:32px"><a href="/faq/" class="btn btn-ghost">All frequently asked questions</a></div>
 </div></section>
 
-<div class="section"><div class="cta-band">
-  <h2>Your next piano lesson starts here</h2>
-  <p>Pick a guide, find your answer and get back to the keyboard with confidence.</p>
-  <div class="actions">
-    <a href="/blog/" class="btn btn-primary">Explore guides</a>
-    <a href="/contact-us/" class="btn btn-ghost">Get in touch</a>
-  </div>
-</div></div>
+''' + advice_form() + '''
 </main>'''
     write("index.html", page("Bigloong | Piano Guides That Make You Want to Play",
         "Clear piano guides, honest buying advice, video tutorials and FAQs. Learn piano with confidence on Bigloong.",
@@ -1437,11 +1430,7 @@ def build_faq_detail(f):
   </div>
 </div>
 </div></section>
-<div class="section"><div class="cta-band">
-  <h2>Have another question</h2>
-  <p>Send it our way and we will add an answer.</p>
-  <div class="actions"><a href="/contact-us/" class="btn btn-primary">Contact us</a></div>
-</div></div>
+''' + advice_form() + '''
 </main>'''
     canonical = "/faq/" + slug + "/"
     write("faq/%s/index.html" % slug,
@@ -1493,11 +1482,7 @@ def build_faq_article(f):
   </aside>
 </div>
 </div></section>
-<div class="section"><div class="cta-band">
-  <h2>Have another question</h2>
-  <p>Send it our way and we will add an answer.</p>
-  <div class="actions"><a href="/contact-us/" class="btn btn-primary">Contact us</a></div>
-</div></div>
+''' + advice_form() + '''
 </main>'''
     canonical = "/faq/" + slug + "/"
     write("faq/%s/index.html" % slug,
@@ -1873,6 +1858,27 @@ def build_metronome():
     write("tool/" + slug + "/index.html", page(
         title + " | Bigloong", desc, body, crumbs=crumbs, jsonld=jsonld,
         keywords=keywords, canonical=canonical))
+
+def advice_form():
+    """Reusable 'send us advice' band. Layout/copy follow a feedback card:
+    uppercase labels, textarea, optional email and a Send button. Colours keep
+    the site's indigo-to-gold gradient band. Static site -> mailto submit."""
+    return '''<div class="section"><div class="advice-band"><div class="advice-card">
+  <h2>Tell us what's missing</h2>
+  <p class="advice-intro">A guide you wish we wrote, a question we did not answer, or a suggestion to make Bigloong better &mdash; all useful. No sign-in needed, and an email only if you want a reply.</p>
+  <form class="advice-form" novalidate>
+    <div class="advice-field">
+      <label for="adviceMsg">YOUR ADVICE</label>
+      <textarea id="adviceMsg" name="message" placeholder="What happened, or what would help?" required></textarea>
+    </div>
+    <div class="advice-field">
+      <label for="adviceEmail">EMAIL &ndash; OPTIONAL</label>
+      <input id="adviceEmail" name="email" type="email" placeholder="you@example.com">
+    </div>
+    <button type="submit" class="btn btn-primary advice-send">Send advice <span>&rarr;</span></button>
+    <p class="advice-note">Opens in your email app and goes straight to us. Nothing is stored on this site, and we read every message.</p>
+  </form>
+</div></div></div>'''
 
 def build_404():
     body = '''<main>

@@ -89,6 +89,21 @@
     onScroll();
   }
 
+  // Advice forms (homepage + FAQ details) -> mailto fallback, one per page
+  document.querySelectorAll('.advice-form').forEach(function (af) {
+    af.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = af.querySelector('[name=message]').value.trim();
+      var email = af.querySelector('[name=email]').value.trim();
+      if (!msg) { af.querySelector('[name=message]').focus(); return; }
+      var body = 'Advice / suggestion:\n' + msg;
+      if (email) body += '\n\nFrom: ' + email;
+      var href = 'mailto:contact@bigloong.net?subject=' + encodeURIComponent('Bigloong advice')
+        + '&body=' + encodeURIComponent(body);
+      window.location.href = href;
+    });
+  });
+
   // Contact form (mailto fallback) -> build a mailto link from fields
   var form = document.getElementById('contactForm');
   if (form) {

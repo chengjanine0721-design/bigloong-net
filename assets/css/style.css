@@ -423,6 +423,35 @@ p{color:var(--muted)}
 .page-intro h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:14px}
 .page-intro p{max-width:620px;margin:0 auto;font-size:1.05rem}
 
+/* ---------- Advice band (homepage + FAQ detail) ---------- */
+.advice-band{
+  margin:0 auto;max-width:var(--wrap);border-radius:var(--r-lg);
+  background:linear-gradient(120deg,#EFEEF9,#FFF3DC);border:1px solid var(--border);
+  padding:clamp(20px,3.4vw,40px);
+}
+.advice-card{
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md);
+  padding:clamp(24px,3.6vw,44px);box-shadow:var(--shadow);max-width:720px;margin:0 auto;
+}
+.advice-card h2{font-size:clamp(1.5rem,3.4vw,2.4rem);margin-bottom:12px}
+.advice-intro{font-size:.96rem;line-height:1.65;margin-bottom:26px}
+.advice-field{margin-bottom:18px}
+.advice-field label{
+  display:block;font-family:var(--font-sans);font-weight:800;font-size:.74rem;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:9px;
+}
+.advice-field textarea,.advice-field input[type=email]{
+  width:100%;padding:14px 16px;border:1.5px solid var(--border-strong);border-radius:12px;
+  font-family:inherit;font-size:.94rem;color:var(--ink);background:var(--bg-soft);transition:.2s;
+}
+.advice-field textarea{min-height:120px;resize:vertical}
+.advice-field textarea::placeholder,.advice-field input::placeholder{color:var(--faint)}
+.advice-field textarea:focus,.advice-field input[type=email]:focus{
+  outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(82,84,142,.1);
+}
+.advice-send{margin-top:4px}
+.advice-note{font-size:.8rem;line-height:1.55;color:var(--faint);margin:18px 0 0}
+
 /* ---------- Contact ---------- */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .contact-info .info-item{display:flex;gap:16px;margin-bottom:26px}
