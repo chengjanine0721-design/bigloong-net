@@ -585,6 +585,38 @@ POSTS = [
             ("Why was the piano invented", "To give keyboard players expressive control over volume. A harpsichord plucks strings at a fixed loudness, while the piano's hammers respond to how firmly the keys are played."),
         ],
     },
+    {
+        "slug": "when-was-the-piano-invented",
+        "cat": "Piano History",
+        "title": "When Was the Piano Invented?",
+        "desc": "When was the piano invented? Get the around-1700 answer, the 1711 first description and a clear timeline from Cristofori's fortepiano to the modern grand piano.",
+        "emoji": "\U0001F3B9",
+        "c1": "#E7E5F6", "c2": "#FFF0C9",
+        "date": "2026-11-30",
+        "read": "9 min read",
+        "seo_title": "When Was the Piano Invented? The 1700 Timeline Explained",
+        "full_h1": "When Was the Piano Invented? (A Simple Timeline)",
+        "body_file": "_when_was_the_piano_invented_body.html",
+        "image": "/assets/img/when-was-the-piano-invented/cover.jpg",
+        "cover_img": "/assets/img/when-was-the-piano-invented/cover.jpg",
+        "keywords": "when was the piano invented, when was piano invented, when was the first piano made, piano invention date, history when piano was invented",
+        "toc": [
+            ("short-answer", "Short Answer: Around 1700"),
+            ("before-1700", "Before 1700"),
+            ("cristofori-1700", "Cristofori's Hammer Action"),
+            ("first-description", "1711: First Description"),
+            ("surviving-pianos", "1720s: Surviving Pianos"),
+            ("spread", "1730s to 1800: Spread"),
+            ("modern-era", "1800s Onward: Modern Piano"),
+            ("faq", "FAQ"),
+            ("conclusion", "The Date to Remember"),
+        ],
+        "faqs": [
+            ("When was the piano invented", "The piano was invented around 1700 by Bartolomeo Cristofori in Florence, Italy. A written description appeared in 1711, and three of his instruments from the 1720s still survive today."),
+            ("Was the piano invented in the 1700s", "Yes. The first working piano dates to around 1700 and the instrument spread through Europe during the 1700s. The modern version with an iron frame came later, in the nineteenth century."),
+            ("Why do sources give different dates for the piano's invention", "Because they answer slightly different questions: around 1700 for the first instrument, 1711 for the first printed description, the 1720s for surviving examples, and the 1800s for the modern grand."),
+        ],
+    },
 ]
 
 FAQS = [
@@ -721,6 +753,32 @@ FAQ_ARTICLES = [
             ("How many keys on a full size piano are white and how many are black", "There are 52 white keys and 36 black keys. The black keys sit in repeating groups of two and three, which makes note names easy to find by sight or touch."),
             ("How many keys are in a standard piano keyboard compared with a MIDI controller", "A piano has 88 keys. MIDI controllers commonly come in 25, 49, 61, 76 or 88-key versions. Smaller models are production tools rather than piano replacements; an 88-key controller matches the full playing range."),
             ("Is 88 keys necessary for a beginner", "No. A 61-key keyboard is enough for early lessons, chords and most popular songs. Choose 88 keys if you want one instrument to grow into, play classical repertoire, or enjoy weighted keys and a full sustain range."),
+        ],
+    },
+    {
+        "slug": "how-much-do-kawai-upright-pianos-weigh",
+        "title": "How Much Do Kawai Upright Pianos Weigh?",
+        "desc": "How much does a Kawai upright piano weigh? See the 190-290 kg range, why uprights are heavy, how they compare with grands and digitals, and how to plan a safe move.",
+        "full_h1": "How Much Do Kawai Upright Pianos Weigh? (Weight Guide)",
+        "seo_title": "How Much Do Kawai Upright Pianos Weigh? Upright Weight Explained",
+        "body_file": "_how_much_do_kawai_upright_pianos_weigh_body.html",
+        "keywords": "how much does a piano weigh, how much does an upright piano weigh, upright piano weight, how much does a pianola weigh, weight of a piano upright, piano weight, how heavy is an upright piano, kawai upright piano weight",
+        "date": "2026-11-30",
+        "read": "8 min read",
+        "toc": [
+            ("short-answer", "Kawai Upright Weight"),
+            ("typical-weights", "Typical Weight Ranges"),
+            ("why-heavy", "Why Pianos Are Heavy"),
+            ("compare", "Upright vs Grand vs Digital"),
+            ("moving", "Moving an Upright"),
+            ("faq", "FAQ"),
+            ("conclusion", "Bottom Line"),
+        ],
+        "faqs": [
+            ("How much does a Kawai upright piano weigh", "Most Kawai uprights fall between roughly 190 and 290 kg (420 to 640 lb). Compact home models are at the lower end and tall studio or concert uprights at the upper end. Check the specification sheet for your exact model before arranging transport."),
+            ("How much does an upright piano weigh compared with a digital piano", "An acoustic upright usually weighs 180 to 300 kg, while an 88-key digital piano on a stand is typically 30 to 60 kg and a portable model can be under 20 kg. The difference comes from the iron plate and strings inside the acoustic instrument."),
+            ("Can two people move an upright piano", "Not safely in most cases. At 200 to 300 kg and with a high centre of gravity, an upright can tip and cause serious injury or damage. Professional movers with the right equipment and insurance are the sensible choice."),
+            ("How much does a pianola weigh", "A pianola is essentially an upright piano with a self-playing mechanism, so it usually falls in the same 180 to 300 kg range as a comparable acoustic upright, sometimes a little heavier because of the player cabinet and mechanism."),
         ],
     },
 ]
@@ -1749,6 +1807,9 @@ FIRST_PUBLISHED = {
     "/blog/free-beginner-piano-sheet-music-for-adults/": "2026-11-29",
     "/blog/who-invented-the-piano/": "2026-11-29",
     "/video-tutorial/how-to-play-mary-had-a-little-lamb-on-piano/": "2026-11-29",
+    # 2026-11-30 batch
+    "/blog/when-was-the-piano-invented/": "2026-11-30",
+    "/faq/how-much-do-kawai-upright-pianos-weigh/": "2026-11-30",
 }
 
 def _sitemap_priority(u):
