@@ -304,3 +304,19 @@
 - **验证**：30 秒后 3 URL + 2 cover.jpg + sitemap 均 200；sitemap 含 3 条 lastmod=2026-11-29。
 - **回填**：F35/F66/F77=11.29（cells-set number_format @ 保尾零），A35/A66/A77=完整 URL，G35/G66/G77=已发布；`--writes` 一次批量 9 格，revision 430，三行 A:G 读回核对无误。
 - **飞书**：bot 身份推送当日 3 条完整 URL 给程静（open_id ou_f03eaff539ac11b035b93197e723ef45）。
+
+## 2026-11-30（2 篇，blog×1 + faq×1）
+
+| slug | 类型 | 嵌入关键词（B列） | 状态码 | F栏 | A栏URL | G栏状态 | 封面图 |
+|---|---|---|---|---|---|---|---|
+| when-was-the-piano-invented | blog | when was the piano invented（第67行主词，标题/H1/正文/FAQ/keywords 自然覆盖；与 11-29 已上线 who-invented-the-piano 用「时间线 vs 发明人」角度差异化） | 200 | 11.30 ✓ | 完整URL ✓ | 已发布 ✓ | cover.jpg 188.9KB，size_ok/bytes_ok=True，inpaint去水印 |
+| how-much-do-kawai-upright-pianos-weigh | faq | how much does a piano weigh + 第60-65行补充词（how much does an upright piano weigh, upright piano weight, how much does a pianola weigh, weight of a piano upright, piano weight, how heavy is an upright piano） | 200 | 11.30 ✓ | 完整URL ✓ | 已发布 ✓ | 不需要（faq 类型） |
+
+- **筛表**：MGo4JP 中 E=11.30 且 F 空的主行 = 第59行(faq，含 60-65 补充词) + 第67行(blog)。第59行 A 列误写 `/blog/`，按 H=faq 落地 `/faq/how-much-do-kawai-upright-pianos-weigh/`；第67行 H 空但 A=/blog/，落地 `/blog/when-was-the-piano-invented/`。
+- **正文**：新建 `_when_was_the_piano_invented_body.html`（Article+FAQPage+BreadcrumbList、canonical/meta/keywords、作者 Alice Baker，以「约1700年+1711首述+1720s存世琴」时间线角度写，避开与 11-29 who-invented 篇重复）；新建 `_how_much_do_kawai_upright_pianos_weigh_body.html`（FAQPage+Article+BreadcrumbList，参考 I 列 kawaius.com/faq 页面，190-290kg 区间+搬运建议）。
+- **封面**：1 篇 blog 走 ImageGen 底图（18世纪古钢琴 fortepiano，深炭黑+暖金高光，左侧负空间）+ make_cover.py 叠字，`--inpaint 1070,725,1200,800` 擦除右下角 AI生成/WORK BUDDY 水印；目检文字清晰无截断，size_ok/bytes_ok 均 True。
+- **FIRST_PUBLISHED**：新增 2 条，均 2026-11-30。
+- **push**：commit `dc81772`（165c0f3..dc81772 → main）；临时 push 脚本放仓库外 AppData/Local/Temp 执行后即删除，输出过滤 token 明文。
+- **验证**：30 秒后 2 URL + cover.jpg + sitemap 均 200；线上 sitemap 含 2 条 lastmod=2026-11-30。
+- **回填**：F59/F67=11.30（cells-set number_format @ 保尾零），A59/A67=完整 URL，G59/G67=已发布；`--writes` 一次批量 6 格，revision 431，两行 A:G 读回核对无误。
+- **飞书**：bot 身份推送当日 2 条完整 URL 给程静（open_id ou_f03eaff539ac11b035b93197e723ef45）。
