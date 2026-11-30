@@ -408,7 +408,7 @@ p{color:var(--muted)}
 
 /* ---------- Footer ---------- */
 .site-footer{background:#1B1D2E;color:#D6D3E0;margin-top:40px}
-.footer-grid{display:grid;grid-template-columns:1.6fr repeat(3,1fr);gap:44px;padding:64px 0 48px}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:30px;padding:64px 0 48px}
 .footer-brand .brand{color:#fff;margin-bottom:18px}
 .footer-brand p{color:#9A9DB0;font-size:.92rem;max-width:280px}
 .footer-col h4{font-family:var(--font-sans);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:18px}

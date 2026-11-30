@@ -1079,6 +1079,14 @@ def footer():
     <a href="/video-tutorial/finding-middle-c-on-piano/">Finding middle C</a>
     <a href="/video-tutorial/first-piano-song-tutorial/">First piano song</a>
   </div>
+  <div class="footer-col">
+    <h4>About Bigloong</h4>
+    <a href="/about-us/">About us</a>
+    <a href="/contact-us/">Contact us</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/terms/">Terms</a>
+    <a href="/faq/">FAQs</a>
+  </div>
 </div>
 <div class="footer-bottom">
   <span>&copy; 2026 Bigloong. All rights reserved. &middot; <a href="/about-us/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact-us/">Contact</a> &middot; <a href="/terms/">Terms</a></span>
