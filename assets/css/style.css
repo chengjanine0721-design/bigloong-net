@@ -546,12 +546,20 @@ p{color:var(--muted)}
   width:100%;max-width:600px;height:auto;border-radius:var(--r-md);
   border:1px solid var(--border);box-shadow:var(--shadow-hover);
 }
-.met-app{max-width:940px;margin:38px auto 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-hover);overflow:hidden}
+.met-stage{max-width:940px;margin:30px auto 0}
+.met-toolbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+.met-fullscreen{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:1.5px solid var(--border-strong);border-radius:10px;background:#fff;color:var(--ink);font-family:var(--font-sans);font-size:.9rem;font-weight:800;cursor:pointer;transition:.15s}
+.met-fullscreen:hover{border-color:var(--primary);color:var(--primary);background:var(--bg-soft)}
+.met-fullscreen svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.met-app{max-width:none;margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-hover);overflow:hidden}
 .met-screen{padding:30px 30px 26px;background:linear-gradient(160deg,#52548E 0%,#3B3D70 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
 .met-screen::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(252,179,22,.25),transparent 60%);pointer-events:none}
 .met-tempo-name{display:inline-block;font-family:var(--font-sans);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#E4C67A;margin-bottom:6px}
 .met-bpm-row{display:flex;align-items:center;justify-content:center;gap:24px;position:relative}
-.met-bpm{font-family:var(--font-serif);font-weight:800;font-size:clamp(4.5rem,13vw,8rem);line-height:1;letter-spacing:-.04em}
+.met-bpm{font-family:var(--font-serif);font-weight:800;font-size:clamp(4.5rem,13vw,8rem);line-height:1;letter-spacing:-.04em;width:3.2ch;text-align:center;background:transparent;border:0;border-bottom:2px dashed rgba(255,255,255,.32);color:#fff;padding:0;-moz-appearance:textfield;transition:border-color .15s;cursor:text}
+.met-bpm::-webkit-outer-spin-button,.met-bpm::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.met-bpm:hover{border-bottom-color:rgba(255,255,255,.6)}
+.met-bpm:focus{outline:none;border-bottom-color:var(--gold)}
 .met-bpm-unit{font-family:var(--font-sans);font-weight:700;font-size:.9rem;letter-spacing:.1em;color:#C9CBE6;margin-left:6px}
 .met-step{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.7rem;font-weight:700;display:grid;place-items:center;transition:.15s;line-height:1}
 .met-step:hover{background:rgba(255,255,255,.26)}
@@ -592,6 +600,13 @@ p{color:var(--muted)}
 .met-tempo-table th{font-family:var(--font-sans);font-weight:800;color:var(--ink);background:var(--bg-soft)}
 .met-tempo-table td{color:var(--muted)}
 .met-tempo-table tr:last-child td{border-bottom:none}
+/* fullscreen mode: fill the viewport, keep the toolbar visible, enlarge the display */
+.met-stage:fullscreen,.met-stage:-webkit-full-screen{width:100vw;height:100vh;margin:0;padding:22px clamp(16px,5vw,64px);background:var(--bg);overflow-y:auto;display:flex;flex-direction:column}
+.met-stage:fullscreen .met-app,.met-stage:-webkit-full-screen .met-app{flex:1;display:flex;flex-direction:column;width:100%;max-width:1100px;margin:0 auto}
+.met-stage:fullscreen .met-screen,.met-stage:-webkit-full-screen .met-screen{flex:0 0 auto}
+.met-stage:fullscreen .met-controls,.met-stage:-webkit-full-screen .met-controls{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:900px;width:100%;margin:0 auto;padding:32px clamp(20px,5vw,60px)}
+.met-stage:fullscreen .met-bpm,.met-stage:-webkit-full-screen .met-bpm{font-size:clamp(7rem,20vw,13rem)}
+.met-stage:fullscreen .met-screen,.met-stage:-webkit-full-screen .met-screen{padding:clamp(30px,6vh,64px) 30px}
 @media(max-width:860px){
   .met-hero-grid{grid-template-columns:1fr;gap:24px}
   .met-hero-visual{order:-1}

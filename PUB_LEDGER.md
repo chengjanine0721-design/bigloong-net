@@ -344,3 +344,10 @@
 - **配色/缓存**：CSS 新增 advice-* 块（渐变紫金 band + 白卡 + 大写小字 label），main.js/style.css 变更后版本号自动更新（main.js?v=d947dd12 / style.css?v=6dec7b29）。
 - **push**：commit `d79bef2`（6053175..d79bef2 → main）；push 脚本放仓库外，输出过滤 token。
 - **验证**：浏览器 UA 下首页/2 类 FAQ 详情页均 200 且含 advice-card；main.js/style.css 200。旧 CTA 文案在 faq/ 下清零。
+
+## 2026-11-30（工具页 banner 改版 + 按钮移位）
+- 需求：工具页 banner 由居中文案改为「左文案 + 右 GIF 操作展示图」（参考 bohuainter 工具页），配色不变；Start / Tap tempo 按钮从卡片底部挪到 BPM 屏幕下方、滑块上方。
+- GIF：用户未提供素材，程序化生成 —— 新建 `tools/make_metronome_gif.py`（Pillow），600×420 / 16 帧 / 130ms 循环 / 312KB，演示 BPM 100→128、节拍点循环跳动、Start→Stop，配色沿用站点紫金橙；输出 `assets/img/metronome/metronome-demo.gif`。
+- 布局：build.py `build_metronome()` 的 hero 由 `.met-intro` 改为 `.met-hero-grid`（1fr 1fr，≤860px 堆叠、GIF 置顶）；GIF 用 `img_ver()` 带 md5 版本号防缓存。按钮 `.met-actions` 从 met-grid 后移到 `.met-controls` 顶部（slider 之前）。CSS 新增 met-hero-* 块、调整 met-actions/slider 间距。
+- 验证：本地 http.server + agent-browser 截图确认 banner 两栏与按钮位置准确；浏览器 UA 下线上工具页/GIF/CSS 均 200。
+- push：commit `7617ce3`（d79bef2..7617ce3 → main）；push 脚本放仓库外，输出过滤 token。

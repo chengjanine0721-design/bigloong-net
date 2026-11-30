@@ -24,6 +24,8 @@
   var timerInfo = root.querySelector('#timerInfo');
   var tempoName = root.querySelector('#tempoName');
   var presetWrap = root.querySelector('#tempoPresets');
+  var fullscreenBtn = document.getElementById('fullscreenBtn');
+  var metStage = document.getElementById('metStage');
 
   // ---- state ----
   var bpm = 100;
@@ -73,12 +75,19 @@
 
   function setBpm(v) {
     bpm = clamp(Math.round(v), 20, 260);
-    bpmNumber.textContent = bpm;
+    if (document.activeElement !== bpmNumber) bpmNumber.value = bpm;
     bpmRange.value = bpm;
     tempoName.textContent = tempoLabel(bpm);
     if (pendulum) {
       pendulum.style.animationDuration = (120 / bpm).toFixed(3) + 's';
     }
+  }
+
+  // Commit a typed BPM: clamp to 20-260 and sync everything.
+  function commitBpmInput() {
+    var raw = parseInt(bpmNumber.value, 10);
+    setBpm(isNaN(raw) ? bpm : raw);
+    bpmNumber.value = bpm; // normalise (e.g. strip letters, clamp, single digits)
   }
 
   function buildDots() {
@@ -231,6 +240,44 @@
   bpmRange.addEventListener('input', function () { setBpm(bpmRange.value); });
   bpmDown.addEventListener('click', function () { setBpm(bpm - 1); });
   bpmUp.addEventListener('click', function () { setBpm(bpm + 1); });
+
+  // BPM number is directly editable: select all on focus, filter to digits,
+  // apply on Enter/blur.
+  if (bpmNumber) {
+    bpmNumber.addEventListener('focus', function () {
+      if (bpmNumber.select) bpmNumber.select();
+    });
+    bpmNumber.addEventListener('input', function () {
+      bpmNumber.value = bpmNumber.value.replace(/[^0-9]/g, '').slice(0, 3);
+    });
+    bpmNumber.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); commitBpmInput(); bpmNumber.blur(); }
+      else if (e.key === 'Escape') { bpmNumber.value = bpm; bpmNumber.blur(); }
+    });
+    bpmNumber.addEventListener('blur', commitBpmInput);
+  }
+
+  // Fullscreen toggle on the metronome stage so the toolbar/button stays visible.
+  if (fullscreenBtn && metStage) {
+    fullscreenBtn.addEventListener('click', function () {
+      var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fsEl) {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } else {
+        if (metStage.requestFullscreen) metStage.requestFullscreen();
+        else if (metStage.webkitRequestFullscreen) metStage.webkitRequestFullscreen();
+      }
+    });
+    function syncFullscreenLabel() {
+      var on = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      var label = fullscreenBtn.querySelector('.met-fs-label');
+      if (label) label.textContent = on ? 'Exit Fullscreen' : 'Open Fullscreen';
+      fullscreenBtn.setAttribute('aria-label', on ? 'Exit fullscreen mode' : 'Open fullscreen mode');
+    }
+    document.addEventListener('fullscreenchange', syncFullscreenLabel);
+    document.addEventListener('webkitfullscreenchange', syncFullscreenLabel);
+  }
   beatsSel.addEventListener('change', function () {
     beats = parseInt(beatsSel.value, 10); buildDots();
   });

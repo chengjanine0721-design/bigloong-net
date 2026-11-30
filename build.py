@@ -1793,12 +1793,19 @@ def build_metronome():
 </div></section>
 
 <section class="section" style="padding-top:0"><div class="wrap">
+<div class="met-stage" id="metStage">
+<div class="met-toolbar">
+  <button type="button" class="met-fullscreen" id="fullscreenBtn" aria-label="Open fullscreen mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+    <span class="met-fs-label">Open Fullscreen</span>
+  </button>
+</div>
 <div class="met-app" id="metronomeApp">
   <div class="met-screen">
     <span class="met-tempo-name" id="tempoName">Allegretto</span>
     <div class="met-bpm-row">
       <button type="button" class="met-step" id="bpmDown" aria-label="Decrease tempo">&minus;</button>
-      <div><span class="met-bpm" id="bpmNumber">100</span><span class="met-bpm-unit">BPM</span></div>
+      <div><input type="text" inputmode="numeric" class="met-bpm" id="bpmNumber" value="100" maxlength="3" aria-label="Tempo in beats per minute, type a number"><span class="met-bpm-unit">BPM</span></div>
       <button type="button" class="met-step" id="bpmUp" aria-label="Increase tempo">+</button>
     </div>
     <div class="met-beats" id="beatDots"></div>
@@ -1821,6 +1828,7 @@ def build_metronome():
     <p class="met-hint">Tip: press Space to start or stop, and T to tap a tempo.</p>
     <p class="met-timer-info" id="timerInfo"></p>
   </div>
+</div>
 </div>
 </div></section>
 
@@ -1858,7 +1866,7 @@ def build_metronome():
         "description": desc,
         "isAccessibleForFree": True,
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "featureList": "Adjustable BPM 20-260, time signature, note subdivisions, tap tempo, accent, volume, practice timer, visual beat indicator"
+        "featureList": "Adjustable BPM 20-260 with direct number entry, time signature, note subdivisions, tap tempo, accent, volume, practice timer, visual beat indicator, fullscreen mode"
     }, ensure_ascii=False) + '''</script>'''
     write("tool/" + slug + "/index.html", page(
         title + " | Bigloong", desc, body, crumbs=crumbs, jsonld=jsonld,
