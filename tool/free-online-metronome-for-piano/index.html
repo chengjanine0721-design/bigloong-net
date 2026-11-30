@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Online Metronome for Piano | Bigloong</title>
+<meta name="description" content="A free online metronome for piano practice. Set the tempo, time signature and subdivision, tap a beat and keep a steady rhythm with a clear digital click.">
+<meta name="keywords" content="online metronome, tempo music, online metronome free, digital metronome, piano metronome, metronome for rhythm, metronome clicker, metronome for piano">
+<meta property="og:title" content="Free Online Metronome for Piano | Bigloong">
+<meta property="og:description" content="A free online metronome for piano practice. Set the tempo, time signature and subdivision, tap a beat and keep a steady rhythm with a clear digital click.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bigloong">
+<link rel="canonical" href="https://bigloong.net/tool/free-online-metronome-for-piano/">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css?v=76fa4769">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bigloong.net/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bigloong.net/"}, {"@type": "ListItem", "position": 3, "name": "Metronome", "item": "https://bigloong.net/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Online Metronome for Piano", "url": "https://bigloong.net/tool/free-online-metronome-for-piano/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "A free online metronome for piano practice. Set the tempo, time signature and subdivision, tap a beat and keep a steady rhythm with a clear digital click.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": "Adjustable BPM 20-260, time signature, note subdivisions, tap tempo, accent, volume, practice timer, visual beat indicator"}</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<nav class="nav">
+  <a href="https://bigloong.net" class="brand"><img class="brand-mark" src="/assets/img/favicon.png" alt="Bigloong">bigloong</a>
+  <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="/blog/" class="nav-link">Blog</a></li>
+    <li><a href="/faq/" class="nav-link">FAQ</a></li>
+    <li><a href="/video-tutorial/" class="nav-link">Video Tutorial</a></li>
+    <li class="has-drop"><a href="/about-us/" class="nav-link">More <span class="caret"></span></a>
+      <div class="dropdown">
+        <a href="/about-us/"><span class="ico">i</span>About Us</a>
+        <a href="/privacy/"><span class="ico">&#128274;</span>Privacy</a>
+        <a href="/contact-us/"><span class="ico">&#9993;</span>Contact Us</a>
+        <a href="/terms/"><span class="ico">&#167;</span>Terms</a>
+        <a href="/tool/free-online-metronome-for-piano/"><span class="ico">&#9835;</span>Free Metronome</a>
+      </div>
+    </li>
+    <li><a href="/blog/" class="btn btn-primary btn-sm nav-cta">Explore guides</a></li>
+  </ul>
+</nav>
+</div></header><div class="breadcrumb"><div class="wrap">
+<a href="/">Home</a><span class="sep"></span><span class="cur">Tools</span><span class="sep"></span><span class="cur">Metronome</span>
+</div></div><main class="met-body">
+<section class="page-intro met-intro"><div class="wrap">
+  <span class="eyebrow">Practice tool</span>
+  <h1>Free Online Metronome for Piano</h1>
+  <p class="lede">Keep a steady pulse while you practise. Set any tempo, choose your time signature and let this digital metronome click the beat for you. No sign-up, no download, entirely free.</p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="met-app" id="metronomeApp">
+  <div class="met-screen">
+    <span class="met-tempo-name" id="tempoName">Allegretto</span>
+    <div class="met-bpm-row">
+      <button type="button" class="met-step" id="bpmDown" aria-label="Decrease tempo">&minus;</button>
+      <div><span class="met-bpm" id="bpmNumber">100</span><span class="met-bpm-unit">BPM</span></div>
+      <button type="button" class="met-step" id="bpmUp" aria-label="Increase tempo">+</button>
+    </div>
+    <div class="met-beats" id="beatDots"></div>
+  </div>
+  <div class="met-controls">
+    <input type="range" class="met-slider" id="bpmRange" min="20" max="260" value="100" aria-label="Tempo in beats per minute">
+    <div class="met-presets" id="tempoPresets"><button type="button" class="met-preset" data-bpm="56">Largo &middot; 56</button><button type="button" class="met-preset" data-bpm="72">Andante &middot; 72</button><button type="button" class="met-preset" data-bpm="100">Moderato &middot; 100</button><button type="button" class="met-preset" data-bpm="128">Allegro &middot; 128</button><button type="button" class="met-preset" data-bpm="168">Presto &middot; 168</button></div>
+    <div class="met-grid">
+      <div class="met-field"><label for="beatsSel">Beats per bar</label><select id="beatsSel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+      <div class="met-field"><label for="subSel">Subdivision</label><select id="subSel"><option value="quarter" selected>Quarter notes (1 per beat)</option><option value="eighth">Eighth notes (2 per beat)</option><option value="triplet">Triplets (3 per beat)</option><option value="sixteenth">Sixteenth notes (4 per beat)</option><option value="shuffle">Shuffle / swing</option></select></div>
+      <div class="met-field"><label for="soundSel">Click sound</label><select id="soundSel"><option value="click" selected>Classic click</option><option value="wood">Wood block</option><option value="beep">Soft beep</option></select></div>
+      <div class="met-field"><label for="volumeRange">Volume</label><div class="met-vol"><input type="range" id="volumeRange" min="0" max="100" value="70" aria-label="Volume"></div></div>
+      <div class="met-field"><label for="timerMin">Practice timer (minutes, optional)</label><input type="number" id="timerMin" min="1" max="180" step="1" placeholder="e.g. 10"></div>
+      <div class="met-field"><label>Accent the first beat</label><div class="met-check"><input type="checkbox" id="accentChk" checked><label for="accentChk">Emphasise beat 1 of each bar</label></div></div>
+    </div>
+    <div class="met-actions">
+      <button type="button" class="btn met-play" id="playBtn">Start</button>
+      <button type="button" class="btn met-tap" id="tapBtn">Tap tempo</button>
+    </div>
+    <p class="met-hint">Tip: press Space to start or stop, and T to tap a tempo.</p>
+    <p class="met-timer-info" id="timerInfo"></p>
+  </div>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap"><article class="prose prose-page">
+  <span class="eyebrow">Practice guide</span>
+  <h2>Why practise with a metronome?</h2>
+  <p>A metronome gives you an honest, unchanging pulse to play against. When you learn piano by ear alone, it is easy to rush the easy bars and slow down the hard ones without noticing. A steady click removes that guesswork and shows you exactly where your timing drifts. Used regularly, a piano metronome builds the internal sense of rhythm that makes playing feel relaxed and confident.</p>
+  <p>Beginners often worry that a click will make their playing sound mechanical. It can, if you keep it on forever. The point is to use it for a focused stretch of practice, then switch it off and play the phrase musically. Think of it as a training wheel: useful while you are learning balance, removed once you can ride on your own.</p>
+
+  <h2>How to use this piano metronome</h2>
+  <p>Set a speed you can control, press Start and play along with the click. The first beat of each bar is accented by default so you can hear where the measure begins. If you are working on rhythm patterns rather than whole bars, add a subdivision such as eighth notes or triplets - the metronome clicker will then mark the smaller beats inside each pulse.</p>
+  <p>Use the TAP button when you already have a tempo in mind: tap it a few times at the speed you want and the tool calculates the average for you. The practice timer is handy for short, focused sessions - set five or ten minutes and stop when it is up.</p>
+
+  <h2>Common tempo markings</h2>
+  <p>Classical scores describe tempo music with Italian terms instead of numbers. The table below is a quick guide to match a marking to a BPM range on this online metronome.</p>
+  <table class="met-tempo-table"><thead><tr><th>Marking</th><th>Meaning</th><th>BPM</th></tr></thead><tbody><tr><td>Larghissimo</td><td>Very broad</td><td>20 - 40</td></tr><tr><td>Largo</td><td>Broad</td><td>40 - 60</td></tr><tr><td>Adagio</td><td>At ease</td><td>60 - 80</td></tr><tr><td>Andante</td><td>Flowing</td><td>76 - 100</td></tr><tr><td>Moderato</td><td>Moderate</td><td>88 - 112</td></tr><tr><td>Allegro</td><td>Lively</td><td>112 - 160</td></tr><tr><td>Presto</td><td>Very fast</td><td>140 - 200</td></tr></tbody></table>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list"><div class="faq-item"><button type="button" class="faq-q">How do I use this online metronome?<span class="plus">+</span></button><div class="faq-a"><p>Press Start, then set a speed in beats per minute (BPM) with the slider or the + and - buttons. Choose how many beats are in a bar, pick a subdivision if you want to hear eighth notes or triplets, and play along. Tap the TAP button several times to let the tool work out a tempo for you.</p></div></div><div class="faq-item"><button type="button" class="faq-q">What tempo should a beginner piano player use?<span class="plus">+</span></button><div class="faq-a"><p>Start well below the speed printed on the score. If a piece is marked at 120 BPM, begin around 60 BPM and increase in steps of 10 to 20 only after three clean repeats. Slow practice with a piano metronome builds even fingers far faster than rushing.</p></div></div><div class="faq-item"><button type="button" class="faq-q">Does this metronome work on my phone?<span class="plus">+</span></button><div class="faq-a"><p>Yes. This is an online metronome free to use in any modern browser, including Chrome, Safari and Firefox on phones and tablets. For the best result, turn your device volume up and place it near the piano.</p></div></div><div class="faq-item"><button type="button" class="faq-q">Should I always practise with a metronome?<span class="plus">+</span></button><div class="faq-a"><p>Not all the time. Use a metronome for rhythm when you are learning a new piece, ironing out a tricky bar or building speed on scales. Once the notes are steady, play without it so you can shape the music freely.</p></div></div></div>
+
+  <h2>Keep practising</h2>
+  <p>Once the click feels comfortable, put it to work on real material. Our <a href="/blog/piano-finger-exercises-for-beginners/">piano finger exercises for beginners</a> and <a href="/blog/how-to-read-sheet-music-piano/">guide to reading sheet music</a> pair well with a metronome. For the bigger picture, see <a href="/blog/how-to-start-learning-piano/">how to start learning piano</a>.</p>
+</article></div></section>
+</main>
+<script src="/assets/js/metronome.js?v=95d7b176"></script><footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+  <div class="footer-brand">
+    <a href="https://bigloong.net" class="brand"><img class="brand-mark" src="/assets/img/favicon.png" alt="Bigloong">bigloong</a>
+    <p>Practical piano guides, clear tutorials and honest buying advice. Made for players who want to spend less time guessing and more time playing.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Explore</h4>
+    <a href="/">Home</a>
+    <a href="/blog/">Blog</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/video-tutorial/">Video Tutorial</a>
+  </div>
+  <div class="footer-col">
+    <h4>Learn</h4>
+    <a href="/blog/how-to-start-learning-piano/">Start learning piano</a>
+    <a href="/blog/how-much-does-a-piano-cost/">Piano prices</a>
+    <a href="/faq/">Common questions</a>
+    <a href="/tool/free-online-metronome-for-piano/">Free metronome</a>
+  </div>
+  <div class="footer-col">
+    <h4>Company</h4>
+    <a href="/about-us/">About Us</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="/contact-us/">Contact Us</a>
+    <a href="/terms/">Terms</a>
+  </div>
+</div>
+<div class="footer-bottom">
+  <span>&copy; 2026 Bigloong. All rights reserved.</span>
+  <span>Questions? Email us at <a href="mailto:contact@bigloong.net">contact@bigloong.net</a>.</span>
+</div>
+</div></footer>
+<script src="/assets/js/main.js?v=e10db764"></script>
+</body>
+</html>

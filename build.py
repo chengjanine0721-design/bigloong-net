@@ -4,7 +4,7 @@ Design language adapted from hoffmanacademy.com (gold + indigo, rounded, friendl
 URL architecture:
   /, /blog/, /blog/{slug}/, /faq/, /faq/{slug}/, /video-tutorial/, /video-tutorial/{slug}/
   /about-us/ (file about/index.html), /contact-us/ (file contact/index.html)
-  /privacy/, /terms/, /404.html, /sitemap.xml, /robots.txt
+  /tool/free-online-metronome-for-piano/, /privacy/, /terms/, /404.html, /sitemap.xml, /robots.txt
 """
 import os
 import json
@@ -26,6 +26,7 @@ def _asset_ver(rel):
 
 CSS_VER = _asset_ver("assets/css/style.css")
 JS_VER = _asset_ver("assets/js/main.js")
+MET_VER = _asset_ver("assets/js/metronome.js")
 
 def img_ver(url):
     """给图片 URL 加基于文件内容的 md5 版本号，换图后 URL 随之改变，彻底绕过浏览器/CDN 缓存。"""
@@ -1045,6 +1046,7 @@ def header(active=""):
         <a href="/privacy/"><span class="ico">&#128274;</span>Privacy</a>
         <a href="/contact-us/"><span class="ico">&#9993;</span>Contact Us</a>
         <a href="/terms/"><span class="ico">&#167;</span>Terms</a>
+        <a href="/tool/free-online-metronome-for-piano/"><span class="ico">&#9835;</span>Free Metronome</a>
       </div>
     </li>
     <li><a href="/blog/" class="btn btn-primary btn-sm nav-cta">Explore guides</a></li>
@@ -1071,6 +1073,7 @@ def footer():
     <a href="/blog/how-to-start-learning-piano/">Start learning piano</a>
     <a href="/blog/how-much-does-a-piano-cost/">Piano prices</a>
     <a href="/faq/">Common questions</a>
+    <a href="/tool/free-online-metronome-for-piano/">Free metronome</a>
   </div>
   <div class="footer-col">
     <h4>Company</h4>
@@ -1741,6 +1744,136 @@ def build_contact():
     write("contact/index.html", page("Contact Us | Bigloong", "Get in touch with Bigloong for guide requests, questions and feedback.",
           body, crumbs=crumbs, jsonld=ld_breadcrumb(crumbs), canonical="/contact-us/"))
 
+def build_metronome():
+    slug = "free-online-metronome-for-piano"
+    canonical = "/tool/%s/" % slug
+    title = "Free Online Metronome for Piano"
+    desc = "A free online metronome for piano practice. Set the tempo, time signature and subdivision, tap a beat and keep a steady rhythm with a clear digital click."
+    keywords = "online metronome, tempo music, online metronome free, digital metronome, piano metronome, metronome for rhythm, metronome clicker, metronome for piano"
+    tempo_rows = [
+        ("Larghissimo", "Very broad", "20 - 40"),
+        ("Largo", "Broad", "40 - 60"),
+        ("Adagio", "At ease", "60 - 80"),
+        ("Andante", "Flowing", "76 - 100"),
+        ("Moderato", "Moderate", "88 - 112"),
+        ("Allegro", "Lively", "112 - 160"),
+        ("Presto", "Very fast", "140 - 200"),
+    ]
+    rows = "".join(
+        f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in tempo_rows
+    )
+    presets = [(56, "Largo"), (72, "Andante"), (100, "Moderato"),
+               (128, "Allegro"), (168, "Presto")]
+    preset_html = "".join(
+        f'<button type="button" class="met-preset" data-bpm="{b}">{label} &middot; {b}</button>'
+        for b, label in presets
+    )
+    beats_opts = "".join(f'<option value="{i}"{" selected" if i==4 else ""}>{i}</option>' for i in range(1, 13))
+    sub_opts = "".join(
+        f'<option value="{v}"{" selected" if v=="quarter" else ""}>{lbl}</option>'
+        for v, lbl in [("quarter", "Quarter notes (1 per beat)"),
+                       ("eighth", "Eighth notes (2 per beat)"),
+                       ("triplet", "Triplets (3 per beat)"),
+                       ("sixteenth", "Sixteenth notes (4 per beat)"),
+                       ("shuffle", "Shuffle / swing")]
+    )
+    sound_opts = "".join(
+        f'<option value="{v}"{" selected" if v=="click" else ""}>{lbl}</option>'
+        for v, lbl in [("click", "Classic click"), ("wood", "Wood block"), ("beep", "Soft beep")]
+    )
+    faqs = [
+        ("How do I use this online metronome?",
+         "Press Start, then set a speed in beats per minute (BPM) with the slider or the + and - buttons. Choose how many beats are in a bar, pick a subdivision if you want to hear eighth notes or triplets, and play along. Tap the TAP button several times to let the tool work out a tempo for you."),
+        ("What tempo should a beginner piano player use?",
+         "Start well below the speed printed on the score. If a piece is marked at 120 BPM, begin around 60 BPM and increase in steps of 10 to 20 only after three clean repeats. Slow practice with a piano metronome builds even fingers far faster than rushing."),
+        ("Does this metronome work on my phone?",
+         "Yes. This is an online metronome free to use in any modern browser, including Chrome, Safari and Firefox on phones and tablets. For the best result, turn your device volume up and place it near the piano."),
+        ("Should I always practise with a metronome?",
+         "Not all the time. Use a metronome for rhythm when you are learning a new piece, ironing out a tricky bar or building speed on scales. Once the notes are steady, play without it so you can shape the music freely."),
+    ]
+    faq_html = "".join(
+        f'<div class="faq-item"><button type="button" class="faq-q">{q}<span class="plus">+</span></button>'
+        f'<div class="faq-a"><p>{a}</p></div></div>' for q, a in faqs
+    )
+    body = f'''<main class="met-body">
+<section class="page-intro met-intro"><div class="wrap">
+  <span class="eyebrow">Practice tool</span>
+  <h1>Free Online Metronome for Piano</h1>
+  <p class="lede">Keep a steady pulse while you practise. Set any tempo, choose your time signature and let this digital metronome click the beat for you. No sign-up, no download, entirely free.</p>
+</div></section>
+
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="met-app" id="metronomeApp">
+  <div class="met-screen">
+    <span class="met-tempo-name" id="tempoName">Allegretto</span>
+    <div class="met-bpm-row">
+      <button type="button" class="met-step" id="bpmDown" aria-label="Decrease tempo">&minus;</button>
+      <div><span class="met-bpm" id="bpmNumber">100</span><span class="met-bpm-unit">BPM</span></div>
+      <button type="button" class="met-step" id="bpmUp" aria-label="Increase tempo">+</button>
+    </div>
+    <div class="met-beats" id="beatDots"></div>
+  </div>
+  <div class="met-controls">
+    <input type="range" class="met-slider" id="bpmRange" min="20" max="260" value="100" aria-label="Tempo in beats per minute">
+    <div class="met-presets" id="tempoPresets">{preset_html}</div>
+    <div class="met-grid">
+      <div class="met-field"><label for="beatsSel">Beats per bar</label><select id="beatsSel">{beats_opts}</select></div>
+      <div class="met-field"><label for="subSel">Subdivision</label><select id="subSel">{sub_opts}</select></div>
+      <div class="met-field"><label for="soundSel">Click sound</label><select id="soundSel">{sound_opts}</select></div>
+      <div class="met-field"><label for="volumeRange">Volume</label><div class="met-vol"><input type="range" id="volumeRange" min="0" max="100" value="70" aria-label="Volume"></div></div>
+      <div class="met-field"><label for="timerMin">Practice timer (minutes, optional)</label><input type="number" id="timerMin" min="1" max="180" step="1" placeholder="e.g. 10"></div>
+      <div class="met-field"><label>Accent the first beat</label><div class="met-check"><input type="checkbox" id="accentChk" checked><label for="accentChk">Emphasise beat 1 of each bar</label></div></div>
+    </div>
+    <div class="met-actions">
+      <button type="button" class="btn met-play" id="playBtn">Start</button>
+      <button type="button" class="btn met-tap" id="tapBtn">Tap tempo</button>
+    </div>
+    <p class="met-hint">Tip: press Space to start or stop, and T to tap a tempo.</p>
+    <p class="met-timer-info" id="timerInfo"></p>
+  </div>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap"><article class="prose prose-page">
+  <span class="eyebrow">Practice guide</span>
+  <h2>Why practise with a metronome?</h2>
+  <p>A metronome gives you an honest, unchanging pulse to play against. When you learn piano by ear alone, it is easy to rush the easy bars and slow down the hard ones without noticing. A steady click removes that guesswork and shows you exactly where your timing drifts. Used regularly, a piano metronome builds the internal sense of rhythm that makes playing feel relaxed and confident.</p>
+  <p>Beginners often worry that a click will make their playing sound mechanical. It can, if you keep it on forever. The point is to use it for a focused stretch of practice, then switch it off and play the phrase musically. Think of it as a training wheel: useful while you are learning balance, removed once you can ride on your own.</p>
+
+  <h2>How to use this piano metronome</h2>
+  <p>Set a speed you can control, press Start and play along with the click. The first beat of each bar is accented by default so you can hear where the measure begins. If you are working on rhythm patterns rather than whole bars, add a subdivision such as eighth notes or triplets - the metronome clicker will then mark the smaller beats inside each pulse.</p>
+  <p>Use the TAP button when you already have a tempo in mind: tap it a few times at the speed you want and the tool calculates the average for you. The practice timer is handy for short, focused sessions - set five or ten minutes and stop when it is up.</p>
+
+  <h2>Common tempo markings</h2>
+  <p>Classical scores describe tempo music with Italian terms instead of numbers. The table below is a quick guide to match a marking to a BPM range on this online metronome.</p>
+  <table class="met-tempo-table"><thead><tr><th>Marking</th><th>Meaning</th><th>BPM</th></tr></thead><tbody>{rows}</tbody></table>
+
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">{faq_html}</div>
+
+  <h2>Keep practising</h2>
+  <p>Once the click feels comfortable, put it to work on real material. Our <a href="/blog/piano-finger-exercises-for-beginners/">piano finger exercises for beginners</a> and <a href="/blog/how-to-read-sheet-music-piano/">guide to reading sheet music</a> pair well with a metronome. For the bigger picture, see <a href="/blog/how-to-start-learning-piano/">how to start learning piano</a>.</p>
+</article></div></section>
+</main>
+<script src="/assets/js/metronome.js?v={MET_VER}"></script>'''
+    crumbs = [("Home", "/"), ("Tools", None), ("Metronome", None)]
+    jsonld = ld_breadcrumb(crumbs)
+    jsonld += '''<script type="application/ld+json">''' + json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Free Online Metronome for Piano",
+        "url": "https://" + SITE + canonical,
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": desc,
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        "featureList": "Adjustable BPM 20-260, time signature, note subdivisions, tap tempo, accent, volume, practice timer, visual beat indicator"
+    }, ensure_ascii=False) + '''</script>'''
+    write("tool/" + slug + "/index.html", page(
+        title + " | Bigloong", desc, body, crumbs=crumbs, jsonld=jsonld,
+        keywords=keywords, canonical=canonical))
+
 def build_404():
     body = '''<main>
 <section class="hero"><div class="staff-lines"></div><div class="wrap">
@@ -1810,6 +1943,8 @@ FIRST_PUBLISHED = {
     # 2026-11-30 batch
     "/blog/when-was-the-piano-invented/": "2026-11-30",
     "/faq/how-much-do-kawai-upright-pianos-weigh/": "2026-11-30",
+    # 2026-11-30 tool
+    "/tool/free-online-metronome-for-piano/": "2026-11-30",
 }
 
 def _sitemap_priority(u):
@@ -1817,7 +1952,7 @@ def _sitemap_priority(u):
         return "1.0"
     if u in ("/blog/", "/faq/", "/video-tutorial/"):
         return "0.8"
-    if u.startswith(("/blog/", "/faq/", "/video-tutorial/")):
+    if u.startswith(("/blog/", "/faq/", "/video-tutorial/", "/tool/")):
         return "0.6"
     return "0.4"  # about / privacy / contact / terms 等信息页
 
@@ -1827,6 +1962,7 @@ def build_sitemap():
     urls += ["/faq/%s/" % f["slug"] for f in FAQS]
     urls += ["/faq/%s/" % f["slug"] for f in FAQ_ARTICLES]
     urls += ["/video-tutorial/%s/" % v["slug"] for v in VIDEOS]
+    urls += ["/tool/free-online-metronome-for-piano/"]
     entries = "".join(
         f"  <url><loc>https://{SITE}{u}</loc><lastmod>{FIRST_PUBLISHED.get(u, '2026-11-19')}</lastmod>"
         f"<priority>{_sitemap_priority(u)}</priority></url>\n"
@@ -1870,6 +2006,7 @@ def main():
     build_privacy()
     build_terms()
     build_contact()
+    build_metronome()
     build_404()
     build_sitemap()
     build_aliases()
