@@ -414,6 +414,8 @@ p{color:var(--muted)}
 .footer-col h4{font-family:var(--font-sans);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:18px}
 .footer-col a{display:block;font-size:.9rem;padding:6px 0;color:#9A9DB0;transition:.2s}
 .footer-col a:hover{color:var(--secondary)}
+.footer-col h4 a{display:inline;color:#fff;font-size:inherit;letter-spacing:inherit;text-transform:inherit;padding:0}
+.footer-col h4 a:hover{color:var(--secondary)}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.09);padding:24px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.82rem;color:#6E7188}
 
 /* ---------- Page intro ---------- */

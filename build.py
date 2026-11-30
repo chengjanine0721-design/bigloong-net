@@ -1062,18 +1062,18 @@ def footer():
     <p>Practical piano guides, clear tutorials and honest buying advice. Made for players who want to spend less time guessing and more time playing.</p>
   </div>
   <div class="footer-col">
-    <h4>Tools</h4>
+    <h4><a href="/tool/">Tools</a></h4>
     <a href="/tool/free-online-metronome-for-piano/">Free metronome</a>
   </div>
   <div class="footer-col">
-    <h4>Blog</h4>
+    <h4><a href="/blog/">Blog</a></h4>
     <a href="/blog/how-to-start-learning-piano/">Start learning piano</a>
     <a href="/blog/how-much-does-a-piano-cost/">Piano prices</a>
     <a href="/blog/piano-finger-exercises-for-beginners/">Finger exercises</a>
     <a href="/blog/how-to-read-sheet-music-piano/">Read sheet music</a>
   </div>
   <div class="footer-col">
-    <h4>Video Tutorial</h4>
+    <h4><a href="/faq/">Video Tutorial</a></h4>
     <a href="/video-tutorial/how-to-play-twinkle-twinkle-little-star-on-the-piano/">Twinkle Twinkle</a>
     <a href="/video-tutorial/how-to-play-happy-birthday-on-piano/">Happy Birthday</a>
     <a href="/video-tutorial/finding-middle-c-on-piano/">Finding middle C</a>
