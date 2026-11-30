@@ -351,3 +351,10 @@
 - 布局：build.py `build_metronome()` 的 hero 由 `.met-intro` 改为 `.met-hero-grid`（1fr 1fr，≤860px 堆叠、GIF 置顶）；GIF 用 `img_ver()` 带 md5 版本号防缓存。按钮 `.met-actions` 从 met-grid 后移到 `.met-controls` 顶部（slider 之前）。CSS 新增 met-hero-* 块、调整 met-actions/slider 间距。
 - 验证：本地 http.server + agent-browser 截图确认 banner 两栏与按钮位置准确；浏览器 UA 下线上工具页/GIF/CSS 均 200。
 - push：commit `7617ce3`（d79bef2..7617ce3 → main）；push 脚本放仓库外，输出过滤 token。
+
+## 2026-11-30（工具页：BPM 直接输入 + 全屏功能）
+- 需求：① 点击 BPM 大数字可直接输入数字；② 参考 metronome-online.com 增加一个全屏功能。
+- BPM 输入：build.py 把 `#bpmNumber` 从 `<span>` 改为 `<input type=text inputmode=numeric maxlength=3>`；metronome.js 加 focus 全选 / input 过滤非数字 / Enter 提交 / blur 提交 / Esc 还原，`commitBpmInput()` clamp 20-260 并同步滑块+速度名；`setBpm()` 改为只在非编辑态写 value。
+- 全屏：app 外包一层 `#metStage`（含 `.met-toolbar` 的 `#fullscreenBtn` SVG 四角图标 + "Open Fullscreen"），requestFullscreen 目标是 stage 以保证按钮全屏时仍可见；fullscreenchange 切换按钮文案 Open↔Exit Fullscreen；CSS `.met-stage:fullscreen` 铺满视口、放大 BPM 到 clamp(7rem,20vw,13rem)、controls 居中。
+- 验证：本地 agent-browser 实测——输入 145→滑块/速度名 VIVACE 同步、输入 999→clamp 到 260；点击全屏 fullscreenElement=metStage、按钮文案 Exit Fullscreen、退出还原 Open Fullscreen；本地截图确认两态布局正确。浏览器 UA 下线上页面/JS/CSS 全 200。
+- push：commit `efcec5a`（7617ce3..efcec5a → main）；push 脚本放仓库外，输出过滤 token。

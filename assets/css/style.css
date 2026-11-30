@@ -575,6 +575,14 @@ p{color:var(--muted)}
 .met-presets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 26px}
 .met-preset{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border-strong);background:#fff;color:var(--muted);font-size:.82rem;font-weight:700;transition:.15s}
 .met-preset:hover{border-color:var(--primary);color:var(--primary)}
+.met-field-sub{grid-column:1/-1}
+.met-sub-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.met-sub-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px 8px;border:1.5px solid var(--border-strong);border-radius:10px;background:#fff;color:var(--faint);cursor:pointer;transition:.15s;min-width:0}
+.met-sub-opt:hover{border-color:var(--primary);color:var(--primary)}
+.met-sub-opt.active{border-color:var(--orange);color:var(--orange);background:#FFF6EE;box-shadow:0 0 0 2px rgba(230,126,34,.12)}
+.met-sub-ico{height:34px;display:flex;align-items:center;justify-content:center}
+.met-sub-ico svg{width:34px;height:32px;display:block}
+.met-sub-lbl{font-size:.68rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
 .met-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 22px}
 .met-field label{display:block;font-family:var(--font-sans);font-weight:800;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
 .met-field select,.met-field input[type=number]{width:100%;padding:11px 12px;border:1.5px solid var(--border-strong);border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;font-size:.95rem;font-weight:600}

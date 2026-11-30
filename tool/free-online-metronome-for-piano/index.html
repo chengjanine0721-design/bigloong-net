@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=3077935e">
+<link rel="stylesheet" href="/assets/css/style.css?v=9d097012">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bigloong.net/"}, {"@type": "ListItem", "position": 2, "name": "Tools", "item": "https://bigloong.net/"}, {"@type": "ListItem", "position": 3, "name": "Metronome", "item": "https://bigloong.net/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Online Metronome for Piano", "url": "https://bigloong.net/tool/free-online-metronome-for-piano/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "description": "A free online metronome for piano practice. Set the tempo, time signature and subdivision, tap a beat and keep a steady rhythm with a clear digital click.", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": "Adjustable BPM 20-260 with direct number entry, time signature, note subdivisions, tap tempo, accent, volume, practice timer, visual beat indicator, fullscreen mode"}</script>
 </head>
 <body>
@@ -81,7 +81,7 @@
     <div class="met-presets" id="tempoPresets"><button type="button" class="met-preset" data-bpm="56">Largo &middot; 56</button><button type="button" class="met-preset" data-bpm="72">Andante &middot; 72</button><button type="button" class="met-preset" data-bpm="100">Moderato &middot; 100</button><button type="button" class="met-preset" data-bpm="128">Allegro &middot; 128</button><button type="button" class="met-preset" data-bpm="168">Presto &middot; 168</button></div>
     <div class="met-grid">
       <div class="met-field"><label for="beatsSel">Beats per bar</label><select id="beatsSel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
-      <div class="met-field"><label for="subSel">Subdivision</label><select id="subSel"><option value="quarter" selected>Quarter notes (1 per beat)</option><option value="eighth">Eighth notes (2 per beat)</option><option value="triplet">Triplets (3 per beat)</option><option value="sixteenth">Sixteenth notes (4 per beat)</option><option value="shuffle">Shuffle / swing</option></select></div>
+      <div class="met-field met-field-sub"><label id="subSelLabel">Subdivision</label><div class="met-sub-picker" id="subPicker" role="group" aria-labelledby="subSelLabel"><button type="button" class="met-sub-opt active" data-sub="quarter" aria-pressed="true" title="Quarter &middot; 1 per beat"><span class="met-sub-ico"><svg viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><ellipse cx="14" cy="23" rx="4" ry="3" transform="rotate(-20 14 23)"/><rect x="17" y="5" width="1.7" height="18"/></svg></span><span class="met-sub-lbl">1 note</span></button><button type="button" class="met-sub-opt" data-sub="eighth" aria-pressed="false" title="Eighth &middot; 2 per beat"><span class="met-sub-ico"><svg viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><ellipse cx="8" cy="23" rx="3.6" ry="2.7" transform="rotate(-20 8 23)"/><ellipse cx="24" cy="23" rx="3.6" ry="2.7" transform="rotate(-20 24 23)"/><rect x="11" y="5" width="1.5" height="18"/><rect x="27" y="5" width="1.5" height="18"/><rect x="11" y="5" width="17.5" height="3"/></svg></span><span class="met-sub-lbl">2 notes</span></button><button type="button" class="met-sub-opt" data-sub="triplet" aria-pressed="false" title="Triplet &middot; 3 per beat"><span class="met-sub-ico"><svg viewBox="0 0 40 34" fill="currentColor" aria-hidden="true"><text x="20" y="8" font-size="10" text-anchor="middle" font-family="sans-serif">3</text><ellipse cx="5" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 5 25)"/><ellipse cx="18" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 18 25)"/><ellipse cx="31" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 31 25)"/><rect x="8" y="10" width="1.4" height="15"/><rect x="21" y="10" width="1.4" height="15"/><rect x="34" y="10" width="1.4" height="15"/><rect x="8" y="10" width="27" height="3"/></svg></span><span class="met-sub-lbl">3 notes</span></button><button type="button" class="met-sub-opt" data-sub="sixteenth" aria-pressed="false" title="Sixteenth &middot; 4 per beat"><span class="met-sub-ico"><svg viewBox="0 0 42 32" fill="currentColor" aria-hidden="true"><ellipse cx="5" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 5 25)"/><ellipse cx="14" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 14 25)"/><ellipse cx="23" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 23 25)"/><ellipse cx="32" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 32 25)"/><rect x="8" y="11" width="1.4" height="14"/><rect x="17" y="11" width="1.4" height="14"/><rect x="26" y="11" width="1.4" height="14"/><rect x="35" y="11" width="1.4" height="14"/><rect x="8" y="6" width="28" height="2.6"/><rect x="8" y="10" width="28" height="2.6"/></svg></span><span class="met-sub-lbl">4 notes</span></button><button type="button" class="met-sub-opt" data-sub="shuffle" aria-pressed="false" title="Shuffle / swing"><span class="met-sub-ico"><svg viewBox="0 0 42 32" fill="currentColor" aria-hidden="true"><ellipse cx="10" cy="23" rx="4" ry="3" transform="rotate(-20 10 23)"/><circle cx="18" cy="22" r="1.4"/><ellipse cx="27" cy="23" rx="3.6" ry="2.7" transform="rotate(-20 27 23)"/><rect x="13" y="5" width="1.6" height="18"/><rect x="30" y="5" width="1.5" height="12"/><path d="M30 5 q4 3 0 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span><span class="met-sub-lbl">Swing</span></button></div></div>
       <div class="met-field"><label for="soundSel">Click sound</label><select id="soundSel"><option value="click" selected>Classic click</option><option value="wood">Wood block</option><option value="beep">Soft beep</option></select></div>
       <div class="met-field"><label for="volumeRange">Volume</label><div class="met-vol"><input type="range" id="volumeRange" min="0" max="100" value="70" aria-label="Volume"></div></div>
       <div class="met-field"><label for="timerMin">Practice timer (minutes, optional)</label><input type="number" id="timerMin" min="1" max="180" step="1" placeholder="e.g. 10"></div>
@@ -115,36 +115,33 @@
   <p>Once the click feels comfortable, put it to work on real material. Our <a href="/blog/piano-finger-exercises-for-beginners/">piano finger exercises for beginners</a> and <a href="/blog/how-to-read-sheet-music-piano/">guide to reading sheet music</a> pair well with a metronome. For the bigger picture, see <a href="/blog/how-to-start-learning-piano/">how to start learning piano</a>.</p>
 </article></div></section>
 </main>
-<script src="/assets/js/metronome.js?v=62aa3e57"></script><footer class="site-footer"><div class="wrap">
+<script src="/assets/js/metronome.js?v=74684b3c"></script><footer class="site-footer"><div class="wrap">
 <div class="footer-grid">
   <div class="footer-brand">
     <a href="https://bigloong.net" class="brand"><img class="brand-mark" src="/assets/img/favicon.png" alt="Bigloong">bigloong</a>
     <p>Practical piano guides, clear tutorials and honest buying advice. Made for players who want to spend less time guessing and more time playing.</p>
   </div>
   <div class="footer-col">
-    <h4>Explore</h4>
-    <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
-    <a href="/faq/">FAQ</a>
-    <a href="/video-tutorial/">Video Tutorial</a>
-  </div>
-  <div class="footer-col">
-    <h4>Learn</h4>
-    <a href="/blog/how-to-start-learning-piano/">Start learning piano</a>
-    <a href="/blog/how-much-does-a-piano-cost/">Piano prices</a>
-    <a href="/faq/">Common questions</a>
+    <h4>Tools</h4>
     <a href="/tool/free-online-metronome-for-piano/">Free metronome</a>
   </div>
   <div class="footer-col">
-    <h4>Company</h4>
-    <a href="/about-us/">About Us</a>
-    <a href="/privacy/">Privacy</a>
-    <a href="/contact-us/">Contact Us</a>
-    <a href="/terms/">Terms</a>
+    <h4>Blog</h4>
+    <a href="/blog/how-to-start-learning-piano/">Start learning piano</a>
+    <a href="/blog/how-much-does-a-piano-cost/">Piano prices</a>
+    <a href="/blog/piano-finger-exercises-for-beginners/">Finger exercises</a>
+    <a href="/blog/how-to-read-sheet-music-piano/">Read sheet music</a>
+  </div>
+  <div class="footer-col">
+    <h4>Video Tutorial</h4>
+    <a href="/video-tutorial/how-to-play-twinkle-twinkle-little-star-on-the-piano/">Twinkle Twinkle</a>
+    <a href="/video-tutorial/how-to-play-happy-birthday-on-piano/">Happy Birthday</a>
+    <a href="/video-tutorial/finding-middle-c-on-piano/">Finding middle C</a>
+    <a href="/video-tutorial/first-piano-song-tutorial/">First piano song</a>
   </div>
 </div>
 <div class="footer-bottom">
-  <span>&copy; 2026 Bigloong. All rights reserved.</span>
+  <span>&copy; 2026 Bigloong. All rights reserved. &middot; <a href="/about-us/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/contact-us/">Contact</a> &middot; <a href="/terms/">Terms</a></span>
   <span>Questions? Email us at <a href="mailto:contact@bigloong.net">contact@bigloong.net</a>.</span>
 </div>
 </div></footer>

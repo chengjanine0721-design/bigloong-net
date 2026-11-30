@@ -12,7 +12,7 @@
   var bpmDown = root.querySelector('#bpmDown');
   var bpmUp = root.querySelector('#bpmUp');
   var beatsSel = root.querySelector('#beatsSel');
-  var subSel = root.querySelector('#subSel');
+  var subPicker = root.querySelector('#subPicker');
   var soundSel = root.querySelector('#soundSel');
   var accentChk = root.querySelector('#accentChk');
   var volumeRange = root.querySelector('#volumeRange');
@@ -281,9 +281,19 @@
   beatsSel.addEventListener('change', function () {
     beats = parseInt(beatsSel.value, 10); buildDots();
   });
-  subSel.addEventListener('change', function () {
-    subMode = subSel.value; subdivisions = subCountFor(subMode);
-  });
+  if (subPicker) {
+    subPicker.addEventListener('click', function (e) {
+      var btn = e.target.closest('.met-sub-opt');
+      if (!btn) return;
+      subMode = btn.getAttribute('data-sub');
+      subdivisions = subCountFor(subMode);
+      subPicker.querySelectorAll('.met-sub-opt').forEach(function (o) {
+        var on = o === btn;
+        o.classList.toggle('active', on);
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  }
   soundSel.addEventListener('change', function () { sound = soundSel.value; });
   accentChk.addEventListener('change', function () { accentFirst = accentChk.checked; });
   volumeRange.addEventListener('input', function () {
