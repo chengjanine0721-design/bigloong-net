@@ -81,15 +81,21 @@ p{color:var(--muted)}
 .btn-sm{padding:11px 22px;font-size:.86rem}
 
 /* Hero buttons: whichever button is hovered changes colour */
-.hero-actions .btn{position:relative;overflow:hidden}
-.hero-actions .btn-primary:hover{
-  background:linear-gradient(100deg,#3B3D70,#FCB316);
-  box-shadow:0 16px 40px rgba(82,84,142,.46);
+.hero-actions .btn{
+  position:relative;overflow:hidden;
+  transition:background .3s ease,color .3s ease,box-shadow .3s ease,transform .3s ease;
 }
+/* Primary: purple→gold gradient by default, solid deep purple on hover */
+.hero-actions .btn-primary:hover{
+  background:linear-gradient(100deg,#2E2F5B,#464985);
+  color:#fff;
+  box-shadow:0 18px 44px rgba(46,47,91,.55);
+}
+/* Ghost: white by default, vivid purple→gold gradient + white text on hover */
 .hero-actions .btn-ghost:hover{
-  background:linear-gradient(100deg,var(--primary),#FCB316);
+  background:linear-gradient(100deg,#52548E,#FCB316);
   color:#fff;border-color:transparent;
-  box-shadow:0 14px 32px rgba(82,84,142,.32);
+  box-shadow:0 18px 44px rgba(82,84,142,.42);
 }
 .hero-actions .btn:hover span{color:inherit}
 

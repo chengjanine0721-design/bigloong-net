@@ -367,3 +367,10 @@
 - push：commit cb7653e（88333c9..cb7653e → main）；push 脚本放仓库外并过滤 token。30 秒后 3 URL + 2 cover + sitemap 全 200，sitemap 含 3 条 lastmod=2026-12-01。
 - 回填：--writes 一次批量 9 格，F68/F69/F78=12.01（@ 文本格式保尾零）、A=完整 URL、G=已发布；读回 A68:G78 核对无误。
 - 飞书：bot 身份推送 URL 清单给程静。
+
+## 2026-12-01（首页 hero 按钮 hover 变色）
+- 需求：首页 hero 三个按钮，鼠标悬停到哪个按钮，哪个按钮就变色。
+- 实现：CSS 新增 `.hero-actions .btn` hover 规则 —— 主按钮 hover 渐变由 `linear-gradient(100deg,#52548E,#FCB316)` 变为加深的 `linear-gradient(100deg,#3B3D70,#FCB316)` 并加深阴影；两个 btn-ghost hover 从白底描边变为紫金渐变填充 + 白字 + 阴影。三按钮 hover 各自独立变色。
+- 验证：本地 agent-browser `get styles` 确认 hover 前后 background-image/文字色变化，`hover` 命令截图确认视觉；线上首页 CSS 版本号 cea369ce、style.css 含 hover 规则，均 200。
+- push：commit `707009a`（cee0aeb..707009a → main，55 files changed 因 CSS 版本号变动触发全站 HTML 重生成）。
+- git 备注：12-01 期间另一会话已推送 12-01 发布/页脚相关提交（d690fcc/1393bd2/88333c9/cb7653e/cee0aeb），fetch 确认远端与本地 HEAD 一致后才提交，无并发冲突。fetch 用 `git -c http.sslBackend=openssl` 规避 schannel 报错。
