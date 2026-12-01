@@ -358,3 +358,12 @@
 - 全屏：app 外包一层 `#metStage`（含 `.met-toolbar` 的 `#fullscreenBtn` SVG 四角图标 + "Open Fullscreen"），requestFullscreen 目标是 stage 以保证按钮全屏时仍可见；fullscreenchange 切换按钮文案 Open↔Exit Fullscreen；CSS `.met-stage:fullscreen` 铺满视口、放大 BPM 到 clamp(7rem,20vw,13rem)、controls 居中。
 - 验证：本地 agent-browser 实测——输入 145→滑块/速度名 VIVACE 同步、输入 999→clamp 到 260；点击全屏 fullscreenElement=metStage、按钮文案 Exit Fullscreen、退出还原 Open Fullscreen；本地截图确认两态布局正确。浏览器 UA 下线上页面/JS/CSS 全 200。
 - push：commit `efcec5a`（7617ce3..efcec5a → main）；push 脚本放仓库外，输出过滤 token。
+
+## 2026-12-01（成功，3 篇）
+- 筛表：E=12.01 且 F 空 = 第68行(blog best-piano-app，含 69 行内 7 个补充词) + 第69行(blog how-to-play-easy-songs-on-piano) + 第78行(video-tutorial how-to-play-megalovania-on-piano，A 列误写 /blog/，按 H 列落地真实 /video-tutorial/)。
+- 封面：2 篇 blog 走 ImageGen 底图 + make_cover.py 叠字 + --inpaint 1070,725,1200,800 去右下水印；两张并行调用都落进同一目录，按时间戳区分后分派。best-piano-app 165.7KB、easy-songs 177.9KB，size_ok/bytes_ok=True，目检无截断/水印。
+- 正文：blog 均含 Article+FAQPage+BreadcrumbList schema、canonical、meta description/keywords；video 篇含 Article+VideoObject+BreadcrumbList + 8 步教学。关键词自然分布于标题/小标题/正文/FAQ。
+- **仓库事故**：开工时 .git/refs 目录被并发会话抹掉、pack 有 8 个未解析 delta（git 报 not a repository / bad object）。先备份 .git 到 AppData/Local/Temp/bigloong-git-backup-1201，再重新 clone 远端并替换 .git；发现本地工作区比远端旧（会回滚 11-30 的 footer/tool 改动），于是 checkout 回远端基线后仅重放今日条目并重建，避免覆盖他人提交。
+- push：commit cb7653e（88333c9..cb7653e → main）；push 脚本放仓库外并过滤 token。30 秒后 3 URL + 2 cover + sitemap 全 200，sitemap 含 3 条 lastmod=2026-12-01。
+- 回填：--writes 一次批量 9 格，F68/F69/F78=12.01（@ 文本格式保尾零）、A=完整 URL、G=已发布；读回 A68:G78 核对无误。
+- 飞书：bot 身份推送 URL 清单给程静。
