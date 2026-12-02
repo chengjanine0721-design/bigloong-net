@@ -687,6 +687,40 @@ POSTS = [
             ("Why do my easy songs sound uneven", "Uneven playing almost always comes from rushing the easy bars and slowing down at the hard ones. Practise with a metronome at a tempo where every note is comfortable, and count aloud. Evenness improves faster than speed, and speed follows naturally."),
         ],
     },
+    {
+        "slug": "how-to-play-simple-piano-tunes",
+        "cat": "Beginner Guide",
+        "title": "How to Play Simple Piano Tunes",
+        "desc": "Learn how to play simple piano tunes with a practical beginner method: find the melody by ear, use three basic chords, keep a steady pulse and build a small repertoire you can actually play.",
+        "emoji": "\U0001F3B9",
+        "c1": "#FFF0C9", "c2": "#E7E5F6",
+        "date": "2026-12-02",
+        "read": "9 min read",
+        "seo_title": "How to Play Simple Piano Tunes: A Beginner Method",
+        "full_h1": "How to Play Simple Piano Tunes (A Beginner's Method)",
+        "body_file": "_how_to_play_simple_piano_tunes_body.html",
+        "image": "/assets/img/how-to-play-simple-piano-tunes/cover.jpg",
+        "cover_img": "/assets/img/how-to-play-simple-piano-tunes/cover.jpg",
+        "keywords": "how to play simple piano tunes, simple piano tunes, easy piano tunes for beginners, simple piano songs with chords, learn simple piano tunes by ear, simple piano melodies",
+        "toc": [
+            ("start-here", "Start With a Tune You Can Sing"),
+            ("what-makes-simple", "What Makes a Tune Simple"),
+            ("ear-first", "Step 1: Find the Melody by Ear"),
+            ("three-chords", "Step 2: Three-Chord Toolkit"),
+            ("left-hand", "Step 3: Simple Left Hand"),
+            ("hands-together", "Step 4: Hands Together"),
+            ("tune-list", "Six Tunes to Try"),
+            ("week-plan", "A Seven-Day Plan"),
+            ("faq", "FAQ"),
+            ("conclusion", "One Tune All the Way Through"),
+        ],
+        "faqs": [
+            ("What is the easiest way to play simple piano tunes", "Choose a tune you can already sing, find its first note by ear, and learn it in two-bar pieces with one hand. Add one left-hand chord per bar only when the melody is secure, then practise slowly with a metronome until you can play through without stopping."),
+            ("Can I play simple piano tunes without reading sheet music", "Yes. Learning by ear works well for short, familiar melodies, and chord charts can guide the left hand. Reading music is still worth learning alongside it because it lets you pick up unfamiliar tunes without waiting for a tutorial. Many players use both routes from the start."),
+            ("How long does it take to learn a simple piano tune", "Most beginners can play an eight-bar tune in one to two weeks with twenty minutes of practice four or five times a week. Tunes with repeated phrases come faster; pieces with jumps or irregular rhythm take longer. A slow, even version is the real milestone."),
+            ("Which chords should I learn first for simple tunes", "In C major, learn C, F and G; in G major, learn G, C and D. These three chords cover a large share of beginner melodies. Play them as single low notes first, then as root-and-fifth pairs, and only later as full three-note chords."),
+        ],
+    },
 ]
 
 FAQS = [
@@ -1073,6 +1107,28 @@ VIDEOS = [
             "Practise hands separately until both are secure, then join them two bars at a time with a metronome. Start around 60 bpm. Increase the tempo by a few notches only after three clean repeats at the current speed.",
             "Work on the fastest passage with a slow-motion routine: play it once slowly and evenly, once at a medium pace, then once slowly again. Ending on a clean slow version prevents the mistake from settling in.",
             "Play the whole arrangement from start to finish once a day without stopping, even if a note is missed. Record yourself every few days and listen for uneven repeated notes or a stiff wrist. Steady rhythm makes this piece sound far more impressive than raw speed.",
+        ],
+    },
+    {
+        "slug": "how-to-play-bohemian-rhapsody-on-piano",
+        "title": "How to Play Bohemian Rhapsody on Piano",
+        "desc": "Learn how to play Bohemian Rhapsody on piano with a simplified route: the opening chords, the piano ballad, the operatic section and a steady plan for building the whole arrangement.",
+        "keywords": "how to play bohemian rhapsody on piano, bohemian rhapsody piano tutorial, bohemian rhapsody piano notes, bohemian rhapsody easy piano, bohemian rhapsody piano chords",
+        "duration": "12:00",
+        "emoji": "\U0001F3B5",
+        "c1": "#E7E5F6", "c2": "#FFF0C9",
+        "date": "2026-12-02",
+        "copy_first": True,
+        "steps": [
+            "Choose a simplified arrangement before you start. The original shifts between an a cappella opening, a piano ballad, an operatic section and a rock finale. A beginner version keeps one home key — often B flat, or C major if it has been transposed — and reduces each section to block chords and a single-line melody. Print one version and stay with it.",
+            "Map the four sections on the score before playing a note. Mark where the ballad begins, where the fast operatic passages start, and where the rock section returns. Knowing the shape of the piece stops you from treating it as one long impossible page.",
+            "Learn the opening as sustained chords. The a cappella introduction is really a chord progression, not a melody to pick out note by note. Play one chord per phrase with a relaxed wrist, hold it for its full value, and listen to how each chord answers the previous one.",
+            "Move into the piano ballad with a broken-chord left hand. Play the root, then the upper notes of the chord, rather than a solid block. Keep the right-hand melody quiet and even; this section works because of its steady pulse, not because of volume.",
+            "Practise the operatic section in four-bar chunks with a metronome around 60 bpm. These passages are short, detached chord statements separated by rests. Count the rests aloud and mark your entry points in the score, because most mistakes here come from entering a bar too early.",
+            "Keep the rock section rhythmic and simple. A root-and-fifth pairing or a single repeated low note in the left hand supports the melody without fighting it. Hold steady eighth notes even when the right hand gets busy; the drive of the piece comes from that regular pulse.",
+            "Build the finale in layers. Learn the slow build first with chords only, then add the melody line, then the final sustained chord. Do not try to play every note loudly at once — save the full sound for the last bar.",
+            "Practise hands separately for each section, then join two bars at a time. When two bars are clean, connect four. If the coordination breaks down, slow the metronome rather than repeating the mistake at speed. Ten clean repeats at a slow tempo are worth more than twenty rushed attempts.",
+            "Once every section is secure, play the complete arrangement from start to finish once a day without stopping, even if a note is missed. Record yourself every few days and listen for uneven rhythm or a stiff wrist. This piece sounds far more impressive when the tempo stays steady than when individual passages are rushed.",
         ],
     },
 ]
@@ -2078,6 +2134,9 @@ FIRST_PUBLISHED = {
     "/blog/best-piano-app/": "2026-12-01",
     "/blog/how-to-play-easy-songs-on-piano/": "2026-12-01",
     "/video-tutorial/how-to-play-megalovania-on-piano/": "2026-12-01",
+    # 2026-12-02 batch
+    "/blog/how-to-play-simple-piano-tunes/": "2026-12-02",
+    "/video-tutorial/how-to-play-bohemian-rhapsody-on-piano/": "2026-12-02",
 }
 
 def _sitemap_priority(u):
