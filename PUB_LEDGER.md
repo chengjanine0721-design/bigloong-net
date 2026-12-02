@@ -374,3 +374,13 @@
 - 验证：本地 agent-browser `get styles` 确认 hover 前后 background-image/文字色变化，`hover` 命令截图确认视觉；线上首页 CSS 版本号 cea369ce、style.css 含 hover 规则，均 200。
 - push：commit `707009a`（cee0aeb..707009a → main，55 files changed 因 CSS 版本号变动触发全站 HTML 重生成）。
 - git 备注：12-01 期间另一会话已推送 12-01 发布/页脚相关提交（d690fcc/1393bd2/88333c9/cb7653e/cee0aeb），fetch 确认远端与本地 HEAD 一致后才提交，无并发冲突。fetch 用 `git -c http.sslBackend=openssl` 规避 schannel 报错。
+
+## 2026-12-02（成功，2 篇）
+- 筛表：E=12.02 且 F 空 = 第70行(blog how-to-play-simple-piano-tunes) + 第79行(video-tutorial how-to-play-bohemian-rhapsody-on-piano，A 列误写 /blog/，按 H 列落地真实 /video-tutorial/)；两行均无紧随的 URL 空补充词行。
+- 封面：blog 篇 ImageGen 纯视觉底图（暗调钢琴键盘、左侧负空间）+ make_cover.py 叠字，`--inpaint 1070,725,1200,800` 擦右下水印；1200x800 / 181.4KB / size_ok=True bytes_ok=True，目检文字清晰无截断。video 篇不需要封面。
+- 正文：blog 用「听音起步 + C/F/G 三和弦工具箱 + 七日计划」角度，与 12-01 easy-songs 篇差异化；含 Article+FAQPage+BreadcrumbList、canonical、description/keywords，关键词 how to play simple piano tunes 自然分布于标题/小标题/正文/FAQ。video 篇 9 步简化教学（a cappella 和弦、ballad 分解和弦、opera 断奏、rock 节奏、终曲）+ Article+VideoObject+BreadcrumbList。
+- lastmod：FIRST_PUBLISHED 新增 `/blog/how-to-play-simple-piano-tunes/` 与 `/video-tutorial/how-to-play-bohemian-rhapsody-on-piano/` = 2026-12-02，线上 sitemap 已含 2 条 12-02。
+- push：commit `5a9b545`（6e27f32..5a9b545 → main）；push 前经 GitHub API 核对远端 HEAD 与本地一致（6e27f32），临时 push 脚本放仓库外并过滤 token。注意：git fetch 卡住约 5 分钟未返回，改用 API 取 HEAD 判定；首次 curl 两 URL 与封面返回 404（CDN 负缓存），带 cb 参数复测均 200，随后干净 URL 也 200。
+- 验证：2 个页面 URL + cover.jpg + sitemap 全 200。
+- 回填：`--writes` 一次批量 6 格，F70/F79=12.02（@ 文本格式保尾零）、A=完整 URL、G=已发布；revision 459，读回两行 A:G 核对无误。
+- 飞书：bot 身份推送当日 URL 清单给程静。
