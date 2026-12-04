@@ -1017,7 +1017,19 @@ VIDEOS = [
         "emoji": "\U0001F3B9",
         "c1": "#FFF0C9", "c2": "#E7E5F6",
         "seo_title": "How to Play Erika on Piano: Sheet Music & Video Tutorial",
+        "sheet_gallery": {
+            "title": "Erika Piano Sheet Music",
+            "note": "The full score for Herms Niel's German March, shown page by page. Tap any page to open it full size, or download the complete PDF.",
+            "pages": [
+                {"img": "/assets/img/erika/erika-sheet-1.png", "label": "Page 1"},
+                {"img": "/assets/img/erika/erika-sheet-2.png", "label": "Page 2"},
+                {"img": "/assets/img/erika/erika-sheet-3.png", "label": "Page 3"},
+            ],
+            "pdf": "/assets/pdf/erika-german-march-sheet-music.pdf",
+        },
         "body_html": '''
+      {{SHEET_GALLERY}}
+
       <h2 id="find-the-numbered-keys">Find the Numbered Keys</h2>
       <p>The keyboard uses seven labels placed across a mixture of white and black keys. The numbers identify keys, not fingers. Pay attention to their positions rather than assuming that every number belongs on a white key.</p>
       <ul>
@@ -1783,6 +1795,23 @@ def build_video_detail(v):
         media = (f'<div class="video-placeholder" style="background:linear-gradient(145deg,{v["c1"]},{v["c2"]})">'
                  f'<span class="vp-play">&#9654;</span>'
                  f'<span class="vp-label">Video tutorial coming soon</span></div>')
+    if v.get("sheet_gallery"):
+        sg = v["sheet_gallery"]
+        shots = ""
+        for p in sg["pages"]:
+            shots += (f'<a class="sheet-shot" href="{img_ver(p["img"])}" target="_blank" rel="noopener" '
+                      f'aria-label="Open {p["label"]} of the sheet music full size">'
+                      f'<img src="{img_ver(p["img"])}" alt="Erika piano sheet music {p["label"]}" loading="lazy">'
+                      f'<span class="sheet-shot-label">{p["label"]}</span></a>')
+        dl = (f'<a class="sheet-download" href="{sg["pdf"]}" download>'
+              f'Download the full PDF sheet music &rarr;</a>') if sg.get("pdf") else ""
+        sheet_html = (f'<section class="sheet-gallery" id="sheet-music">'
+                      f'<h2>{sg["title"]}</h2>'
+                      f'<p>{sg["note"]}</p>'
+                      f'<div class="sheet-shots">{shots}</div>'
+                      f'{dl}</section>')
+    else:
+        sheet_html = ""
     prose = f'''<div class="prose">
       <p class="article-lead">{v['desc']}</p>
       <h2 id="steps">What you will learn</h2>
@@ -1791,11 +1820,12 @@ def build_video_detail(v):
     </div>'''
     media_in_prose = False
     if v.get("body_html"):
-        if "{{MEDIA}}" in v["body_html"]:
-            prose = f'<div class="prose">{v["body_html"].replace("{{MEDIA}}", media)}</div>'
+        prose_html = v["body_html"]
+        if "{{MEDIA}}" in prose_html:
+            prose_html = prose_html.replace("{{MEDIA}}", media)
             media_in_prose = True
-        else:
-            prose = f'<div class="prose">{v["body_html"]}</div>'
+        prose_html = prose_html.replace("{{SHEET_GALLERY}}", sheet_html)
+        prose = f'<div class="prose">{prose_html}</div>'
     if v.get("intro"):
         # Rich layout: intro copy -> video -> sheet music (image + anchored download) -> steps
         sh = v["sheet"]
