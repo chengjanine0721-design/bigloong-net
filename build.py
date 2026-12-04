@@ -1041,13 +1041,19 @@ VIDEOS = [
       </ol>
       <p>For learning the order, you can separate it into three small groups: 5, 7, 6, 5, then 3, 2, 3, then 4, 1. These are practice groups, not rhythm markings. Once the positions feel familiar, connect the groups into one phrase.</p>
 
+      {{MEDIA}}
+
       <h2 id="use-this-as-a-starting-point">Use This as a Starting Point</h2>
       <p>The number sequence helps you locate the melody notes, but it does not specify note lengths or provide the accompaniment. Use the demonstration to hear how the phrase fits together rather than treating every number as an equally long note.</p>
       <p>To move beyond this short passage, consult the Gymnopédies sheet music on IMSLP for the written rhythm and full piano parts. For now, keep the task simple: find the labeled keys and learn 5, 7, 6, 5, 3, 2, 3, 4, 1.</p>
     ''',
         "embeds": [
-            {"id": "pXj-V8W9p1M", "label": "Erika Piano (Easy Version)",
-             "desc": "A short, easy-to-follow piano version you can play along with.", "ratio": "9/16"},
+            {"id": "QjdpyEz2RQY", "label": "Gymnopédie No. 1 - Erik Satie",
+             "desc": "The original piece behind Erika, played as a short demo.", "ratio": "9/16"},
+            {"id": "WR6Tzi4A7ws", "label": "Easiest Piano Tutorial Ever",
+             "desc": "A slow, beginner-friendly piano demonstration.", "ratio": "9/16"},
+            {"id": "WX8YoPReDxA", "label": "Erika on Piano",
+             "desc": "The nine-note melody played through from start to finish.", "ratio": "9/16"},
         ],
     },
     {
@@ -1783,8 +1789,13 @@ def build_video_detail(v):
       <ol>{steps}</ol>
       <div class="note"><strong>Tip</strong> Practise one step at a time and only move on when the current one feels easy.</div>
     </div>'''
+    media_in_prose = False
     if v.get("body_html"):
-        prose = f'<div class="prose">{v["body_html"]}</div>'
+        if "{{MEDIA}}" in v["body_html"]:
+            prose = f'<div class="prose">{v["body_html"].replace("{{MEDIA}}", media)}</div>'
+            media_in_prose = True
+        else:
+            prose = f'<div class="prose">{v["body_html"]}</div>'
     if v.get("intro"):
         # Rich layout: intro copy -> video -> sheet music (image + anchored download) -> steps
         sh = v["sheet"]
@@ -1801,7 +1812,10 @@ def build_video_detail(v):
     </div>'''
         content = intro_block + "\n    " + media + "\n    " + sheet_block + "\n    " + steps_block
     else:
-        content = (prose + "\n    " + media) if v.get("copy_first") else (media + "\n    " + prose)
+        if media_in_prose:
+            content = prose
+        else:
+            content = (prose + "\n    " + media) if v.get("copy_first") else (media + "\n    " + prose)
     body = f'''<main>
 <section class="section"><div class="wrap">
 <div class="article single-col">
