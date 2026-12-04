@@ -9,6 +9,7 @@ URL architecture:
 import os
 import json
 import hashlib
+import html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "bigloong.net"
@@ -1010,19 +1011,40 @@ VIDEOS = [
     {
         "slug": "how-to-play-erika-on-piano",
         "title": "How to Play Erika on Piano",
-        "desc": "Learn how to play Erika on piano with a simple melody in the right hand, easy left hand chords and a steady march-like rhythm, ideal for beginners.",
-        "keywords": "how to play erika on piano, erika piano tutorial, erika piano notes, erika piano easy, learn erika piano",
+        "desc": "Want to play \"Erika\" on piano without reading sheet music? Follow our easy letter & number notes, virtual keyboard guide, and slow-tempo tips to master the catchy marching melody in minutes!",
+        "keywords": "how to play erika on piano, erika piano, erika piano sheet music, erika piano notes, erika piano notes letters",
         "duration": "6:30",
         "emoji": "\U0001F3B9",
         "c1": "#FFF0C9", "c2": "#E7E5F6",
-        "steps": [
-            "Erika uses a simple three-chord pattern. In G major the main chords are G (G B D), C (C E G) and D (D F sharp A). Find each shape and practise moving between them with your left hand.",
-            "Learn the right hand melody in small phrases. The opening notes are C, then D E E E A A, so place your right thumb on C and use fingers 1 2 3 for the stepwise movement.",
-            "Break the tune into two bar chunks and repeat each one slowly until the notes feel automatic before joining the next phrase.",
-            "Add a simple left hand by playing the root note of each chord on the first beat of the bar: G, C and D. Keep it low and steady under the melody.",
-            "Practise the melody and bass hands separately first. Once each is comfortable, put them together at a slow tempo with a metronome.",
-            "Keep an even, march-like rhythm and a firm but relaxed touch. Increase the speed only when the notes and chord changes are clean and even.",
-        ],
+        "seo_title": "How to Play Erika on Piano: Sheet Music & Video Tutorial",
+        "body_html": '''
+      <h2 id="find-the-numbered-keys">Find the Numbered Keys</h2>
+      <p>The keyboard uses seven labels placed across a mixture of white and black keys. The numbers identify keys, not fingers. Pay attention to their positions rather than assuming that every number belongs on a white key.</p>
+      <ul>
+        <li>1 and 2: the two labeled white keys on the left.</li>
+        <li>3: the first labeled black key.</li>
+        <li>4: the labeled white key between the positions marked 3 and 5.</li>
+        <li>5: the next labeled black key to the right.</li>
+        <li>6 and 7: the two labeled white keys farther right.</li>
+      </ul>
+      <p>If your keyboard is not labeled, use the image as your reference. The important detail is the exact placement of each number, including the two black keys.</p>
+
+      <h2 id="play-the-nine-note-sequence">Play the Nine-Note Sequence</h2>
+      <p>Press each numbered key in this order:</p>
+      <ol>
+        <li>Begin on 5.</li>
+        <li>Move right to 7, then back to 6.</li>
+        <li>Return to 5.</li>
+        <li>Move left to 3, then 2.</li>
+        <li>Move back up through 3 and 4.</li>
+        <li>Finish on 1.</li>
+      </ol>
+      <p>For learning the order, you can separate it into three small groups: 5, 7, 6, 5, then 3, 2, 3, then 4, 1. These are practice groups, not rhythm markings. Once the positions feel familiar, connect the groups into one phrase.</p>
+
+      <h2 id="use-this-as-a-starting-point">Use This as a Starting Point</h2>
+      <p>The number sequence helps you locate the melody notes, but it does not specify note lengths or provide the accompaniment. Use the demonstration to hear how the phrase fits together rather than treating every number as an equally long note.</p>
+      <p>To move beyond this short passage, consult the Gymnopédies sheet music on IMSLP for the written rhythm and full piano parts. For now, keep the task simple: find the labeled keys and learn 5, 7, 6, 5, 3, 2, 3, 4, 1.</p>
+    ''',
         "embeds": [
             {"id": "pXj-V8W9p1M", "label": "Erika Piano (Easy Version)",
              "desc": "A short, easy-to-follow piano version you can play along with.", "ratio": "9/16"},
@@ -1136,18 +1158,20 @@ VIDEOS = [
 # ---------------------------- shared partials ----------------------------
 
 def head(title, description, jsonld="", keywords="", canonical="/", og_image=""):
-    kw = ('<meta name="keywords" content="%s">' % keywords) if keywords else ""
+    kw = ('<meta name="keywords" content="%s">' % html.escape(keywords, quote=True)) if keywords else ""
     ogimg = ('<meta property="og:image" content="%s">' % img_ver("https://" + SITE + og_image)) if og_image else ""
+    t_esc = html.escape(title, quote=True)
+    d_esc = html.escape(description, quote=True)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title}</title>
-<meta name="description" content="{description}">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{d_esc}">
 {kw}
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{description}">
+<meta property="og:title" content="{t_esc}">
+<meta property="og:description" content="{d_esc}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bigloong">
 {ogimg}<link rel="canonical" href="https://{SITE}{canonical}">
@@ -1712,7 +1736,7 @@ def related_video_cards(slug, n=3):
 
 def build_video_detail(v):
     slug = v["slug"]
-    steps = "".join(f'<li>{s}</li>' for s in v["steps"])
+    steps = "".join(f'<li>{s}</li>' for s in v.get("steps", []))
     vdate = v.get("date", "2026-11-19")
     ld_obj = {"@context": "https://schema.org", "@type": "VideoObject",
               "name": v["title"], "description": v["desc"],
@@ -1759,6 +1783,8 @@ def build_video_detail(v):
       <ol>{steps}</ol>
       <div class="note"><strong>Tip</strong> Practise one step at a time and only move on when the current one feels easy.</div>
     </div>'''
+    if v.get("body_html"):
+        prose = f'<div class="prose">{v["body_html"]}</div>'
     if v.get("intro"):
         # Rich layout: intro copy -> video -> sheet music (image + anchored download) -> steps
         sh = v["sheet"]
@@ -1793,8 +1819,9 @@ def build_video_detail(v):
 </div></section>
 </main>'''
     canonical = "/video-tutorial/" + slug + "/"
+    seo_title = v.get("seo_title") or (v["title"] + " | Bigloong Video Tutorial")
     write("video-tutorial/%s/index.html" % slug,
-          page(v["title"] + " | Bigloong Video Tutorial", v["desc"], body, active="video",
+          page(seo_title, v["desc"], body, active="video",
                crumbs=crumbs, jsonld=ld, keywords=v.get("keywords", ""), canonical=canonical,
                og_image=v.get("cover_img", "")))
 
