@@ -1268,7 +1268,7 @@ def footer():
     <a href="/video-tutorial/how-to-play-twinkle-twinkle-little-star-on-the-piano/">Twinkle Twinkle</a>
     <a href="/video-tutorial/how-to-play-happy-birthday-on-piano/">Happy Birthday</a>
     <a href="/video-tutorial/finding-middle-c-on-piano/">Finding middle C</a>
-    <a href="/video-tutorial/first-piano-song-tutorial/">First piano song</a>
+    <a href="/video-tutorial/how-to-play-erika-on-piano/">Play Erika</a>
   </div>
   <div class="footer-col">
     <h4>About Bigloong</h4>
