@@ -1016,6 +1016,7 @@ VIDEOS = [
         "duration": "6:30",
         "emoji": "\U0001F3B9",
         "c1": "#FFF0C9", "c2": "#E7E5F6",
+        "date": "2026-12-03",
         "seo_title": "How to Play Erika on Piano: Sheet Music & Video Tutorial",
         "sheet_gallery": {
             "title": "Erika Piano Sheet Music",
@@ -2181,7 +2182,7 @@ FIRST_PUBLISHED = {
     # 2026-11-23 batch
     "/blog/do-you-need-88-keys-on-a-piano/": "2026-11-23",
     "/blog/how-much-do-piano-lessons-cost/": "2026-11-23",
-    "/video-tutorial/how-to-play-erika-on-piano/": "2026-11-23",
+    "/video-tutorial/how-to-play-erika-on-piano/": "2026-12-03",
     # 2026-11-24 batch
     "/faq/are-kawai-pianos-good/": "2026-11-24",
     # 2026-11-25 batch
