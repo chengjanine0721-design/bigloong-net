@@ -1,5 +1,19 @@
 # bigloong.net 发布台账
 
+## 2026-12-22 删除 15 个未收录页面
+
+依据 2026-12-22 收录对账（sitemap 53 条 vs 已收录 38 条，未收录 15 条），全站下线这 15 个未收录页面并清除其全部内链入口。
+
+| 项 | 内容 |
+| --- | --- |
+| 删除范围 | blog×8、faq×2、video-tutorial×4、tool×1（metro­nome 工具页），共 15 个页面 |
+| 代码 | commit `8f46335`：`build.py` 移除 POSTS 8 条 / FAQ_ARTICLES 2 条 / VIDEOS 4 条；删掉 `build_metronome()` 及其调用、`MET_VER`；页眉下拉、页脚 Tools 栏、首页 hero CTA 里的 metronome 链接全部去掉；`build_sitemap()` 去掉 tool URL；FIRST_PUBLISHED 清掉对应 15 行 |
+| 资源 | 删除 10 个 `_xxx_body.html` 正文模板、8 张 blog 封面、`assets/js/metronome.js`、`assets/img/metronome/metronome-demo.gif`、`tools/make_metronome_gif.py`，以及 15 个已生成的页面目录 |
+| 重新构建 | `python build.py` 全量重生成；sitemap.xml 由 53 条变 38 条，与已收录清单完全一致；站内链接自检 0 死链 |
+| 飞书回填 | 关键词表 `MGo4JP` G 列状态改为「已删除」共 15 格：G17 G23 G35 G46 G59 G66 G67 G68 G69 G70 G76 G77 G78 G79 G80（读回核对：已删除 15 / 已发布 21 / 待启动 2） |
+| 删除清单 | row17 `/blog/learn-all-about-the-g-major-piano-scale/`、row23 `/blog/what-is-harmony-in-music/`、row35 `/blog/free-beginner-piano-sheet-music-for-adults/`、row46 `/faq/how-many-keys-are-on-a-piano/`、row59 `/faq/how-much-do-kawai-upright-pianos-weigh/`、row66 `/blog/who-invented-the-piano/`、row67 `/blog/when-was-the-piano-invented/`、row68 `/blog/best-piano-app/`、row69 `/blog/how-to-play-easy-songs-on-piano/`、row70 `/blog/how-to-play-simple-piano-tunes/`、row76 `/video-tutorial/how-to-play-on-piano-jingle-bells/`、row77 `/video-tutorial/how-to-play-mary-had-a-little-lamb-on-piano/`、row78 `/video-tutorial/how-to-play-megalovania-on-piano/`、row79 `/video-tutorial/how-to-play-bohemian-rhapsody-on-piano/`、row80 `/tool/free-online-metronome-for-piano/` |
+| 注意 | 这批页面删除前曾被 Cloudflare 边缘缓存（`Cache-Control: public, s-maxage=604800`），源站已 404 但缓存副本会继续返回 200，需 purge 缓存或等 TTL 过期；GSC 后台 sitemap 重新提交待有 GSC 权限的账号执行 |
+
 ## 2026-11-27 每日发布（3 篇：blog×2 + video-tutorial×1）
 
 | 项 | 内容 |
