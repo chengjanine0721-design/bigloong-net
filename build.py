@@ -4,7 +4,7 @@ Design language adapted from hoffmanacademy.com (gold + indigo, rounded, friendl
 URL architecture:
   /, /blog/, /blog/{slug}/, /faq/, /faq/{slug}/, /video-tutorial/, /video-tutorial/{slug}/
   /about-us/ (file about/index.html), /contact-us/ (file contact/index.html)
-  /tool/free-online-metronome-for-piano/, /privacy/, /terms/, /404.html, /sitemap.xml, /robots.txt
+  /privacy/, /terms/, /404.html, /sitemap.xml, /robots.txt
 """
 import os
 import json
@@ -27,7 +27,6 @@ def _asset_ver(rel):
 
 CSS_VER = _asset_ver("assets/css/style.css")
 JS_VER = _asset_ver("assets/js/main.js")
-MET_VER = _asset_ver("assets/js/metronome.js")
 
 def img_ver(url):
     """给图片 URL 加基于文件内容的 md5 版本号，换图后 URL 随之改变，彻底绕过浏览器/CDN 缓存。"""
@@ -457,271 +456,6 @@ POSTS = [
             ("Are the black keys sharps or flats", "Both, depending on context. The key between C and D is C sharp when you raise C, and D flat when you lower D. It is the same physical key either way; the notation changes to fit the key signature of the piece."),
         ],
     },
-    {
-        "slug": "learn-all-about-the-g-major-piano-scale",
-        "cat": "Beginner Guide",
-        "title": "Learn All About the G Major Piano Scale",
-        "desc": "Learn the G major piano scale: notes in G major, easy fingering, the g scale pattern and simple G major scale music exercises for beginners.",
-        "emoji": "\U0001F3B9",
-        "c1": "#FFF0C9", "c2": "#E7E5F6",
-        "date": "2026-11-27",
-        "read": "11 min read",
-        "seo_title": "G Major Piano Scale: Notes, Fingering and Music",
-        "full_h1": "Learn All About the G Major Piano Scale",
-        "body_file": "_g_major_scale_body.html",
-        "image": "/assets/img/learn-all-about-the-g-major-piano-scale/cover.jpg",
-        "cover_img": "/assets/img/learn-all-about-the-g-major-piano-scale/cover.jpg",
-        "keywords": "g major scale piano, major scale key of g, scale in g major, g scale, g major scale music, notes in g major",
-        "toc": [
-            ("what-is-g-major", "What Is the G Major Scale?"),
-            ("notes-in-g-major", "Notes in G Major"),
-            ("fingering", "Right-Hand Fingering"),
-            ("scale-in-g-major-music", "Scale in G Major Music"),
-            ("g-scale-pattern", "The G Scale Pattern"),
-            ("practice", "Practice Routine"),
-            ("faq", "FAQ"),
-            ("conclusion", "The Bottom Line"),
-        ],
-        "faqs": [
-            ("How many sharps are in the G major scale", "One: F sharp. That single sharp is the key signature, so every F you see in G major music is played as F# unless marked with a natural sign. This makes it one of the easiest sharp keys to read."),
-            ("What are the notes in G major", "G, A, B, C, D, E and F#, then G again an octave higher. The interval pattern is whole, whole, half, whole, whole, whole, half, the same pattern used by every major scale."),
-            ("Is G major easy for beginners", "Yes. The one-sharp signature and comfortable hand position make it a standard early scale. Most learners can play a smooth one-octave version within a week of short daily practice."),
-            ("What is the difference between G major and G minor", "G major uses B and E natural, giving it a bright sound. G minor lowers the third to B flat and the sixth to E flat in the natural form, producing a darker colour. The tonic G stays the same."),
-        ],
-    },
-    {
-        "slug": "what-is-harmony-in-music",
-        "cat": "Music Theory",
-        "title": "What Is Harmony in Music?",
-        "desc": "Discover what is harmony in music: how intervals, chords and harmony meaning work together, with simple keyboard examples for beginners.",
-        "emoji": "\U0001F3B5",
-        "c1": "#E7E5F6", "c2": "#FFF0C9",
-        "date": "2026-11-27",
-        "read": "10 min read",
-        "seo_title": "What Is Harmony in Music? A Beginner's Guide",
-        "full_h1": "What Is Harmony in Music? A Plain-English Guide",
-        "body_file": "_harmony_in_music_body.html",
-        "image": "/assets/img/what-is-harmony-in-music/cover.jpg",
-        "cover_img": "/assets/img/what-is-harmony-in-music/cover.jpg",
-        "keywords": "what is harmony in music, define harmony, harmony music, harmony meaning, harmony defined, harmony in music",
-        "toc": [
-            ("what-is-harmony", "What Is Harmony?"),
-            ("intervals", "Intervals: The Building Blocks"),
-            ("chords", "Chords and Progressions"),
-            ("harmony-in-music", "Harmony in Music You Know"),
-            ("meaning", "Harmony Meaning Beyond Rules"),
-            ("practice", "Train Your Ear"),
-            ("faq", "FAQ"),
-            ("conclusion", "The Bottom Line"),
-        ],
-        "faqs": [
-            ("What is harmony in music in simple terms", "It is the sound created when notes are played together and the way those groups of notes move from one moment to the next. Melody is the horizontal line you sing; harmony is the vertical support underneath it."),
-            ("What is the difference between harmony and a chord", "A chord is a group of notes heard at one time. Harmony is the broader subject: it includes the chords, the intervals inside them and the order in which they appear. A chord is a single brick; harmony is the whole structure."),
-            ("Why does some harmony sound sad", "Minor thirds and minor chords generally sound darker because of the way their overtones interact. Tempo, register and context also matter, which is why the same minor chord can feel gentle in one song and mournful in another."),
-            ("Do I need theory to understand harmony", "No. Listening and playing at the keyboard will teach you a great deal. Theory simply gives names to what your ear already notices and helps you communicate those sounds to other musicians."),
-        ],
-    },
-    {
-        "slug": "free-beginner-piano-sheet-music-for-adults",
-        "cat": "Beginner Guide",
-        "title": "Free Beginner Piano Sheet Music for Adults",
-        "desc": "Find free beginner piano sheet music for adults: where to get easy piano sheets, how to choose them and a simple plan to practise each one.",
-        "emoji": "\U0001F3B9",
-        "c1": "#FFF0C9", "c2": "#E7E5F6",
-        "date": "2026-11-29",
-        "read": "11 min read",
-        "seo_title": "Free Beginner Piano Sheet Music for Adults (Easy Piano Sheets)",
-        "full_h1": "Free Beginner Piano Sheet Music for Adults (Easy Piano Sheets)",
-        "body_file": "_free_beginner_piano_sheet_music_body.html",
-        "image": "/assets/img/free-beginner-piano-sheet-music-for-adults/cover.jpg",
-        "cover_img": "/assets/img/free-beginner-piano-sheet-music-for-adults/cover.jpg",
-        "keywords": "note sheets for piano free, easy piano sheet, free piano sheet music for beginners, piano sheet, piano music sheet, piano sheets for beginners, free note sheets piano",
-        "toc": [
-            ("what-counts", "What Counts as Free Sheet Music"),
-            ("where-to-look", "Where to Find Free Piano Sheets"),
-            ("choose-a-sheet", "Choosing the Right Easy Sheet"),
-            ("read-the-page", "Reading the Page Without Fear"),
-            ("first-piece", "A First Piece in Four Bars"),
-            ("practice-plan", "A Simple Practice Plan"),
-            ("adults", "Why Adult Beginners Benefit"),
-            ("common-mistakes", "Common Mistakes"),
-            ("faq", "FAQ"),
-            ("conclusion", "Start With One Page"),
-        ],
-        "faqs": [
-            ("Where can I find note sheets for piano free and legal to use", "Start with established piano teaching sites, public-domain score archives, and arrangements explicitly labelled for personal use. Check the licence note on each file, especially for contemporary songs, before you print or share it."),
-            ("What is a good easy piano sheet for a first week", "Choose eight to sixteen bars in C major, G major or F major, with mostly quarter and half notes and a melody that stays within an octave. A simple folk tune or a beginner method piece works well."),
-            ("Can adults learn from free piano sheet music for beginners", "Yes. Adults usually progress faster when the material is short and clearly graded. Pick one suitable piece, finish it, and move up gradually rather than beginning with advanced arrangements."),
-        ],
-    },
-    {
-        "slug": "who-invented-the-piano",
-        "cat": "Piano History",
-        "title": "Who Invented the Piano?",
-        "desc": "Who invented the piano and the pianoforte? Meet Bartolomeo Cristofori, learn why the instrument was invented and follow its story to the modern grand.",
-        "emoji": "\U0001F3B9",
-        "c1": "#E7E5F6", "c2": "#FFF0C9",
-        "date": "2026-11-29",
-        "read": "10 min read",
-        "seo_title": "Who Invented the Piano? Cristofori and the Pianoforte Story",
-        "full_h1": "Who Invented the Piano? The Story of the Pianoforte",
-        "body_file": "_who_invented_the_piano_body.html",
-        "image": "/assets/img/who-invented-the-piano/cover.jpg",
-        "cover_img": "/assets/img/who-invented-the-piano/cover.jpg",
-        "keywords": "who invented the piano, who invented pianoforte, who invented the first piano, who created the piano, who made a piano, why was piano invented",
-        "toc": [
-            ("short-answer", "The Short Answer"),
-            ("before-piano", "Before the Piano"),
-            ("cristofori", "Cristofori's Hammer Action"),
-            ("first-pianoforte", "The First Pianoforte"),
-            ("spread", "How the Piano Spread"),
-            ("modern", "The Modern Grand"),
-            ("why-invented", "Why Was the Piano Invented?"),
-            ("myths", "Common Myths"),
-            ("faq", "FAQ"),
-            ("conclusion", "A Keyboard That Changed Music"),
-        ],
-        "faqs": [
-            ("Who invented the piano", "Bartolomeo Cristofori, an Italian instrument maker at the Medici court in Florence, built the first piano around 1700. Three of his instruments from the 1720s still survive."),
-            ("Was the piano invented before or after the harpsichord", "After. The harpsichord and clavichord were already well established. Cristofori's piano combined the familiar keyboard layout with a new hammer action that could vary loudness."),
-            ("Why was the piano invented", "To give keyboard players expressive control over volume. A harpsichord plucks strings at a fixed loudness, while the piano's hammers respond to how firmly the keys are played."),
-        ],
-    },
-    {
-        "slug": "when-was-the-piano-invented",
-        "cat": "Piano History",
-        "title": "When Was the Piano Invented?",
-        "desc": "When was the piano invented? Get the around-1700 answer, the 1711 first description and a clear timeline from Cristofori's fortepiano to the modern grand piano.",
-        "emoji": "\U0001F3B9",
-        "c1": "#E7E5F6", "c2": "#FFF0C9",
-        "date": "2026-11-30",
-        "read": "9 min read",
-        "seo_title": "When Was the Piano Invented? The 1700 Timeline Explained",
-        "full_h1": "When Was the Piano Invented? (A Simple Timeline)",
-        "body_file": "_when_was_the_piano_invented_body.html",
-        "image": "/assets/img/when-was-the-piano-invented/cover.jpg",
-        "cover_img": "/assets/img/when-was-the-piano-invented/cover.jpg",
-        "keywords": "when was the piano invented, when was piano invented, when was the first piano made, piano invention date, history when piano was invented",
-        "toc": [
-            ("short-answer", "Short Answer: Around 1700"),
-            ("before-1700", "Before 1700"),
-            ("cristofori-1700", "Cristofori's Hammer Action"),
-            ("first-description", "1711: First Description"),
-            ("surviving-pianos", "1720s: Surviving Pianos"),
-            ("spread", "1730s to 1800: Spread"),
-            ("modern-era", "1800s Onward: Modern Piano"),
-            ("faq", "FAQ"),
-            ("conclusion", "The Date to Remember"),
-        ],
-        "faqs": [
-            ("When was the piano invented", "The piano was invented around 1700 by Bartolomeo Cristofori in Florence, Italy. A written description appeared in 1711, and three of his instruments from the 1720s still survive today."),
-            ("Was the piano invented in the 1700s", "Yes. The first working piano dates to around 1700 and the instrument spread through Europe during the 1700s. The modern version with an iron frame came later, in the nineteenth century."),
-            ("Why do sources give different dates for the piano's invention", "Because they answer slightly different questions: around 1700 for the first instrument, 1711 for the first printed description, the 1720s for surviving examples, and the 1800s for the modern grand."),
-        ],
-    },
-    {
-        "slug": "best-piano-app",
-        "cat": "Beginner Guide",
-        "title": "Best Piano Learning Apps",
-        "desc": "Compare the best piano learning app options for beginners, adults and kids. Find the right piano app with guided lessons, real feedback and realistic practice goals.",
-        "emoji": "\U0001F3B9",
-        "c1": "#E7E5F6", "c2": "#FFF0C9",
-        "date": "2026-12-01",
-        "read": "12 min read",
-        "seo_title": "Best Piano Learning Apps for Beginners, Adults and Kids",
-        "full_h1": "Best Piano Learning Apps (Beginner, Adult and Kids Guide)",
-        "body_file": "_best_piano_app_body.html",
-        "image": "/assets/img/best-piano-app/cover.jpg",
-        "cover_img": "/assets/img/best-piano-app/cover.jpg",
-        "keywords": "best piano learning app, best application to learn piano, best app for learning piano, best piano app, best piano training app, best piano learning app for adults, best piano learning app for kids",
-        "toc": [
-            ("what-counts", "What Makes an App Worth Using"),
-            ("adults", "Best for Adults"),
-            ("kids", "Best for Kids"),
-            ("beginners", "Best App From Zero"),
-            ("training", "Piano Training Features"),
-            ("features", "Comparing the Options"),
-            ("free-vs-paid", "Free vs Paid"),
-            ("routine", "A Weekly Routine"),
-            ("faq", "FAQ"),
-            ("verdict", "Choosing Well"),
-        ],
-        "faqs": [
-            ("What is the best piano learning app for a complete beginner", "The best piano learning app for a complete beginner offers a structured first course, slow-play controls and feedback on what you play. Choose one that starts with note recognition and simple melodies rather than full songs, and make sure it works with the keyboard you own."),
-            ("Can I learn piano with an app alone", "Yes, you can make real progress with an app alone, especially in the first year. Add an occasional lesson with a teacher if you want help with technique, posture or a piece that has stalled. Many learners combine an app with a short weekly check-in."),
-            ("Does the best piano app work with an acoustic piano", "Many apps use the microphone to hear an acoustic piano, so they work without extra hardware. Some advanced features require a digital keyboard with MIDI or Bluetooth connectivity. Check the app's requirements before subscribing if your instrument is acoustic."),
-            ("Are free piano apps good enough", "Free apps are good enough to start and to test whether you enjoy practising. They usually limit lessons or songs. Upgrade when you have used the free material consistently and want a longer path, not simply because a subscription appears attractive."),
-        ],
-    },
-    {
-        "slug": "how-to-play-easy-songs-on-piano",
-        "cat": "Beginner Guide",
-        "title": "How to Play Easy Songs on Piano",
-        "desc": "Learn how to play easy songs on piano with a simple method: choose a short arrangement, read the melody in two-bar pieces, add basic chords and play through steadily.",
-        "emoji": "\U0001F3B9",
-        "c1": "#FFF0C9", "c2": "#E7E5F6",
-        "date": "2026-12-01",
-        "read": "10 min read",
-        "seo_title": "How to Play Easy Songs on Piano: A Beginner Method",
-        "full_h1": "How to Play Easy Songs on Piano (Step by Step)",
-        "body_file": "_how_to_play_easy_songs_on_piano_body.html",
-        "image": "/assets/img/how-to-play-easy-songs-on-piano/cover.jpg",
-        "cover_img": "/assets/img/how-to-play-easy-songs-on-piano/cover.jpg",
-        "keywords": "how to play easy songs on piano, easy songs on piano for beginners, easy piano songs to learn, simple piano songs, easy piano melodies, beginner piano songs with chords",
-        "toc": [
-            ("choose", "Choosing the Right Song"),
-            ("setup", "Set Up Before You Play"),
-            ("melody", "Step 1: Learn the Melody"),
-            ("rhythm", "Step 2: Count the Rhythm"),
-            ("chords", "Step 3: Add Left-Hand Chords"),
-            ("hands-together", "Step 4: Hands Together"),
-            ("memory", "Step 5: Play Through"),
-            ("songs", "Five Good First Pieces"),
-            ("routine", "A Practice Plan"),
-            ("faq", "FAQ"),
-            ("conclusion", "Start Small and Finish"),
-        ],
-        "faqs": [
-            ("How long does it take to play easy songs on piano", "With twenty minutes of focused practice four times a week, most beginners can play a short, simple song in one to two weeks. The exact time depends on the arrangement and on how comfortable you are counting rhythm. Starting with eight-bar pieces makes the first success much faster."),
-            ("Can I play easy songs without reading sheet music", "Yes. You can learn by ear, from chord charts, or from note-labeled diagrams. Reading music is still worth learning alongside it, because it lets you pick up new songs without searching for a tutorial each time. Many players do both from the beginning."),
-            ("Which hand should I learn first", "Start with the right hand melody. It carries the tune and gives you something recognisable to play quickly. Add the left hand once the melody is secure, usually with a single low note or simple chord on the first beat of each bar."),
-            ("Why do my easy songs sound uneven", "Uneven playing almost always comes from rushing the easy bars and slowing down at the hard ones. Practise with a metronome at a tempo where every note is comfortable, and count aloud. Evenness improves faster than speed, and speed follows naturally."),
-        ],
-    },
-    {
-        "slug": "how-to-play-simple-piano-tunes",
-        "cat": "Beginner Guide",
-        "title": "How to Play Simple Piano Tunes",
-        "desc": "Learn how to play simple piano tunes with a practical beginner method: find the melody by ear, use three basic chords, keep a steady pulse and build a small repertoire you can actually play.",
-        "emoji": "\U0001F3B9",
-        "c1": "#FFF0C9", "c2": "#E7E5F6",
-        "date": "2026-12-02",
-        "read": "9 min read",
-        "seo_title": "How to Play Simple Piano Tunes: A Beginner Method",
-        "full_h1": "How to Play Simple Piano Tunes (A Beginner's Method)",
-        "body_file": "_how_to_play_simple_piano_tunes_body.html",
-        "image": "/assets/img/how-to-play-simple-piano-tunes/cover.jpg",
-        "cover_img": "/assets/img/how-to-play-simple-piano-tunes/cover.jpg",
-        "keywords": "how to play simple piano tunes, simple piano tunes, easy piano tunes for beginners, simple piano songs with chords, learn simple piano tunes by ear, simple piano melodies",
-        "toc": [
-            ("start-here", "Start With a Tune You Can Sing"),
-            ("what-makes-simple", "What Makes a Tune Simple"),
-            ("ear-first", "Step 1: Find the Melody by Ear"),
-            ("three-chords", "Step 2: Three-Chord Toolkit"),
-            ("left-hand", "Step 3: Simple Left Hand"),
-            ("hands-together", "Step 4: Hands Together"),
-            ("tune-list", "Six Tunes to Try"),
-            ("week-plan", "A Seven-Day Plan"),
-            ("faq", "FAQ"),
-            ("conclusion", "One Tune All the Way Through"),
-        ],
-        "faqs": [
-            ("What is the easiest way to play simple piano tunes", "Choose a tune you can already sing, find its first note by ear, and learn it in two-bar pieces with one hand. Add one left-hand chord per bar only when the melody is secure, then practise slowly with a metronome until you can play through without stopping."),
-            ("Can I play simple piano tunes without reading sheet music", "Yes. Learning by ear works well for short, familiar melodies, and chord charts can guide the left hand. Reading music is still worth learning alongside it because it lets you pick up unfamiliar tunes without waiting for a tutorial. Many players use both routes from the start."),
-            ("How long does it take to learn a simple piano tune", "Most beginners can play an eight-bar tune in one to two weeks with twenty minutes of practice four or five times a week. Tunes with repeated phrases come faster; pieces with jumps or irregular rhythm take longer. A slow, even version is the real milestone."),
-            ("Which chords should I learn first for simple tunes", "In C major, learn C, F and G; in G major, learn G, C and D. These three chords cover a large share of beginner melodies. Play them as single low notes first, then as root-and-fifth pairs, and only later as full three-note chords."),
-        ],
-    },
 ]
 
 FAQS = [
@@ -833,57 +567,6 @@ FAQ_ARTICLES = [
             ("Are Kawai pianos good for beginners", "Yes. Kawai builds reliable instruments at several price points, so there are good options for a first piano. Look for at least 88 weighted keys on a digital model, or a taller used upright that has been inspected by a technician."),
             ("Is Kawai better than Yamaha", "Neither is better in every way. Kawai tends to sound warmer and feel slightly heavier, while Yamaha is often brighter and easier to resell. Both are excellent, so the right choice is the one whose touch and tone you prefer."),
             ("How long do Kawai pianos last", "A well cared for Kawai acoustic piano can serve several generations. Solid wooden framing, a rigid plate and carbon fibre action parts make them unusually stable. Regular tuning and sensible climate control protect that lifespan."),
-        ],
-    },
-    {
-        "slug": "how-many-keys-are-on-a-piano",
-        "title": "How Many Keys Are on a Piano?",
-        "desc": "How many keys are on a standard or full-size piano? Get the 88-key answer, the 52 white and 36 black breakdown, and guidance on 61 vs 76 vs 88 keys.",
-        "full_h1": "How Many Keys Are on a Piano? (Standard vs Full Size)",
-        "seo_title": "How Many Keys Are on a Piano? 88-Key Standard Explained",
-        "body_file": "_how_many_keys_are_on_a_piano_body.html",
-        "keywords": "how many keys on full piano, how many keys on a standard piano, number of keys on piano, how many keys on piano keyboard, how many keys on a full size piano, how many keys are in a standard piano",
-        "date": "2026-11-26",
-        "read": "8 min read",
-        "toc": [
-            ("short-answer", "Short Answer"),
-            ("standard-vs-full", "Standard vs Full Size"),
-            ("counting-keys", "How Keys Are Counted"),
-            ("keyboards", "61, 76 and 88 Keys"),
-            ("faq", "FAQ"),
-            ("conclusion", "Bottom Line"),
-        ],
-        "faqs": [
-            ("How many keys are on a standard piano", "A standard full-size piano has 88 keys: 52 white and 36 black. Some portable digital instruments are marketed as standard with 61 or 76 keys, so check the specification if the exact count matters."),
-            ("How many keys on a full size piano are white and how many are black", "There are 52 white keys and 36 black keys. The black keys sit in repeating groups of two and three, which makes note names easy to find by sight or touch."),
-            ("How many keys are in a standard piano keyboard compared with a MIDI controller", "A piano has 88 keys. MIDI controllers commonly come in 25, 49, 61, 76 or 88-key versions. Smaller models are production tools rather than piano replacements; an 88-key controller matches the full playing range."),
-            ("Is 88 keys necessary for a beginner", "No. A 61-key keyboard is enough for early lessons, chords and most popular songs. Choose 88 keys if you want one instrument to grow into, play classical repertoire, or enjoy weighted keys and a full sustain range."),
-        ],
-    },
-    {
-        "slug": "how-much-do-kawai-upright-pianos-weigh",
-        "title": "How Much Do Kawai Upright Pianos Weigh?",
-        "desc": "How much does a Kawai upright piano weigh? See the 190-290 kg range, why uprights are heavy, how they compare with grands and digitals, and how to plan a safe move.",
-        "full_h1": "How Much Do Kawai Upright Pianos Weigh? (Weight Guide)",
-        "seo_title": "How Much Do Kawai Upright Pianos Weigh? Upright Weight Explained",
-        "body_file": "_how_much_do_kawai_upright_pianos_weigh_body.html",
-        "keywords": "how much does a piano weigh, how much does an upright piano weigh, upright piano weight, how much does a pianola weigh, weight of a piano upright, piano weight, how heavy is an upright piano, kawai upright piano weight",
-        "date": "2026-11-30",
-        "read": "8 min read",
-        "toc": [
-            ("short-answer", "Kawai Upright Weight"),
-            ("typical-weights", "Typical Weight Ranges"),
-            ("why-heavy", "Why Pianos Are Heavy"),
-            ("compare", "Upright vs Grand vs Digital"),
-            ("moving", "Moving an Upright"),
-            ("faq", "FAQ"),
-            ("conclusion", "Bottom Line"),
-        ],
-        "faqs": [
-            ("How much does a Kawai upright piano weigh", "Most Kawai uprights fall between roughly 190 and 290 kg (420 to 640 lb). Compact home models are at the lower end and tall studio or concert uprights at the upper end. Check the specification sheet for your exact model before arranging transport."),
-            ("How much does an upright piano weigh compared with a digital piano", "An acoustic upright usually weighs 180 to 300 kg, while an 88-key digital piano on a stand is typically 30 to 60 kg and a portable model can be under 20 kg. The difference comes from the iron plate and strings inside the acoustic instrument."),
-            ("Can two people move an upright piano", "Not safely in most cases. At 200 to 300 kg and with a high centre of gravity, an upright can tip and cause serious injury or damage. Professional movers with the right equipment and insurance are the sensible choice."),
-            ("How much does a pianola weigh", "A pianola is essentially an upright piano with a self-playing mechanism, so it usually falls in the same 180 to 300 kg range as a comparable acoustic upright, sometimes a little heavier because of the player cabinet and mechanism."),
         ],
     },
 ]
@@ -1089,89 +772,6 @@ VIDEOS = [
             "Play the whole arrangement from start to finish once a day. Record yourself to catch uneven notes, then fix the hardest bar first rather than replaying the whole piece.",
         ],
     },
-    {
-        "slug": "how-to-play-on-piano-jingle-bells",
-        "title": "How to Play Jingle Bells on Piano",
-        "desc": "Learn how to play Jingle Bells on piano with a simple right-hand melody, easy left-hand chords and clear step-by-step practice for beginners.",
-        "keywords": "how to play on piano jingle bells, jingle bells piano tutorial, jingle bells piano notes, jingle bells piano easy, learn jingle bells piano",
-        "duration": "7:30",
-        "emoji": "\U0001F3B9",
-        "c1": "#FFF0C9", "c2": "#E7E5F6",
-        "date": "2026-11-27",
-        "steps": [
-            "Find the starting note first. Most easy arrangements of Jingle Bells sit in C major, so place your right thumb on middle C. The melody stays within a small range around C, which makes it a good first song for new players.",
-            "Learn the opening phrase in four-note groups. The tune begins E E E, E E E, E G C D E. Play each group slowly with fingers 3 3 3, 3 3 3, 3 5 1 2 3, and say the note names aloud until the shape feels familiar.",
-            "Practise the second phrase: F F F F, F E E E, E D D E, D G. Keep the rhythm even and count aloud. The repeated notes are easy to rush, so use a metronome set well below the final tempo.",
-            "Add the chorus answer phrase: G G G G, G E E E, E D D E, D C. This is the moment the melody comes back home to C. Playing the last note firmly will make the phrase sound complete.",
-            "Keep the left hand simple. Play a single low C on the first beat of each bar, then add G as a second root when the melody moves toward the chorus. One note per bar is plenty at first.",
-            "Turn the roots into chords once the melody is secure: C major under the verses and G major under the chorus. Play them softly so the right-hand tune stays clearly on top.",
-            "Practise hands separately, then put them together two bars at a time. Loop the bars around each change until the hands move without hesitating, and only then increase the tempo.",
-            "Play the whole tune from start to finish once a day. Record yourself, listen for uneven repeated notes and fix the hardest phrase first. Smooth, steady playing sounds better than rushing.",
-        ],
-    },
-    {
-        "slug": "how-to-play-mary-had-a-little-lamb-on-piano",
-        "title": "How to Play Mary Had a Little Lamb on Piano",
-        "desc": "Learn how to play Mary Had a Little Lamb on piano with a simple right-hand melody, easy fingering and clear step-by-step practice for beginners.",
-        "keywords": "how to play mary had a little lamb on piano, mary had a little lamb piano tutorial, mary had a little lamb piano notes, easy piano songs for beginners",
-        "duration": "6:45",
-        "emoji": "\U0001F3B9",
-        "c1": "#FFF0C9", "c2": "#E7E5F6",
-        "date": "2026-11-29",
-        "copy_first": True,
-        "steps": [
-            "Find middle C first. On an 88-key piano, it sits just to the left of the group of two black keys near the centre. This familiar tune is usually arranged in C major, so all of the melody notes are white keys.",
-            "Learn the opening phrase: E D C D E E E. Play it with fingers 3 2 1 2 3 3 3 on the right hand, and say the letter names aloud until the shape feels automatic.",
-            "Practise the answering phrase: D D D, E E E, E D C D E E E. Keep the repeated notes steady by counting one-two-three aloud. Rushing the repeated Es is the most common mistake.",
-            "Add the last line: D D E D C. End on C with a firm, relaxed finger so the phrase sounds finished. The whole melody is only three short lines, which makes it ideal for a first lesson.",
-            "Keep the left hand simple. Play one low C under the first bar and one low G under the second, then return to C. One bass note per bar is enough; you can add simple C and G chords later.",
-            "Practise hands separately for a few minutes, then put them together two bars at a time. Set a metronome to a slow tempo and only speed up when three clean repeats in a row feel easy.",
-            "Play the tune from start to finish once a day. Record yourself and listen for uneven repeated notes or a tense wrist, then fix the hardest bar first instead of replaying the whole song.",
-        ],
-    },
-    {
-        "slug": "how-to-play-megalovania-on-piano",
-        "title": "How to Play Megalovania on Piano",
-        "desc": "Learn how to play Megalovania on piano with a clear route: the driving main motif, a simple left-hand pattern, slow practice and a steady plan for building speed.",
-        "keywords": "how to play megalovania on piano, megalovania piano tutorial, megalovania piano notes, megalovania easy piano, megalovania piano chords",
-        "duration": "8:30",
-        "emoji": "\U0001F3B5",
-        "c1": "#E7E5F6", "c2": "#FFF0C9",
-        "date": "2026-12-01",
-        "copy_first": True,
-        "steps": [
-            "Choose a beginner arrangement first. Most easy versions place the piece in A minor or D minor and reduce the famous motif to single notes in the right hand. Print one clear version and stay with it; switching arrangements midway costs more time than it saves.",
-            "Map the main motif before playing. It opens with repeated notes followed by a short rising figure and a quick drop. Clap the rhythm and count it aloud so the repeated notes stay even rather than rushing.",
-            "Learn the motif in three-note groups. Play each group slowly with fingers 1 2 3 or the fingering printed in your arrangement, then join two groups together. Stop before your hand feels tense; short repeats build accuracy.",
-            "Find the note names under your fingers. Identify the first note and the highest note of the motif, then connect the shape you hear to the keys you see. This takes a few minutes and makes everything after it easier.",
-            "Keep the left hand simple at first. A low root note on the first beat of each bar, or a root-and-fifth pairing, supports the melody without fighting it. Add fuller chords only when the right hand runs smoothly.",
-            "Practise hands separately until both are secure, then join them two bars at a time with a metronome. Start around 60 bpm. Increase the tempo by a few notches only after three clean repeats at the current speed.",
-            "Work on the fastest passage with a slow-motion routine: play it once slowly and evenly, once at a medium pace, then once slowly again. Ending on a clean slow version prevents the mistake from settling in.",
-            "Play the whole arrangement from start to finish once a day without stopping, even if a note is missed. Record yourself every few days and listen for uneven repeated notes or a stiff wrist. Steady rhythm makes this piece sound far more impressive than raw speed.",
-        ],
-    },
-    {
-        "slug": "how-to-play-bohemian-rhapsody-on-piano",
-        "title": "How to Play Bohemian Rhapsody on Piano",
-        "desc": "Learn how to play Bohemian Rhapsody on piano with a simplified route: the opening chords, the piano ballad, the operatic section and a steady plan for building the whole arrangement.",
-        "keywords": "how to play bohemian rhapsody on piano, bohemian rhapsody piano tutorial, bohemian rhapsody piano notes, bohemian rhapsody easy piano, bohemian rhapsody piano chords",
-        "duration": "12:00",
-        "emoji": "\U0001F3B5",
-        "c1": "#E7E5F6", "c2": "#FFF0C9",
-        "date": "2026-12-02",
-        "copy_first": True,
-        "steps": [
-            "Choose a simplified arrangement before you start. The original shifts between an a cappella opening, a piano ballad, an operatic section and a rock finale. A beginner version keeps one home key — often B flat, or C major if it has been transposed — and reduces each section to block chords and a single-line melody. Print one version and stay with it.",
-            "Map the four sections on the score before playing a note. Mark where the ballad begins, where the fast operatic passages start, and where the rock section returns. Knowing the shape of the piece stops you from treating it as one long impossible page.",
-            "Learn the opening as sustained chords. The a cappella introduction is really a chord progression, not a melody to pick out note by note. Play one chord per phrase with a relaxed wrist, hold it for its full value, and listen to how each chord answers the previous one.",
-            "Move into the piano ballad with a broken-chord left hand. Play the root, then the upper notes of the chord, rather than a solid block. Keep the right-hand melody quiet and even; this section works because of its steady pulse, not because of volume.",
-            "Practise the operatic section in four-bar chunks with a metronome around 60 bpm. These passages are short, detached chord statements separated by rests. Count the rests aloud and mark your entry points in the score, because most mistakes here come from entering a bar too early.",
-            "Keep the rock section rhythmic and simple. A root-and-fifth pairing or a single repeated low note in the left hand supports the melody without fighting it. Hold steady eighth notes even when the right hand gets busy; the drive of the piece comes from that regular pulse.",
-            "Build the finale in layers. Learn the slow build first with chords only, then add the melody line, then the final sustained chord. Do not try to play every note loudly at once — save the full sound for the last bar.",
-            "Practise hands separately for each section, then join two bars at a time. When two bars are clean, connect four. If the coordination breaks down, slow the metronome rather than repeating the mistake at speed. Ten clean repeats at a slow tempo are worth more than twenty rushed attempts.",
-            "Once every section is secure, play the complete arrangement from start to finish once a day without stopping, even if a note is missed. Record yourself every few days and listen for uneven rhythm or a stiff wrist. This piece sounds far more impressive when the tempo stays steady than when individual passages are rushed.",
-        ],
-    },
 ]
 
 # ---------------------------- shared partials ----------------------------
@@ -1238,7 +838,6 @@ def header(active=""):
         <a href="/privacy/"><span class="ico">&#128274;</span>Privacy</a>
         <a href="/contact-us/"><span class="ico">&#9993;</span>Contact Us</a>
         <a href="/terms/"><span class="ico">&#167;</span>Terms</a>
-        <a href="/tool/free-online-metronome-for-piano/"><span class="ico">&#9835;</span>Free Metronome</a>
       </div>
     </li>
     <li><a href="/blog/" class="btn btn-primary btn-sm nav-cta">Explore guides</a></li>
@@ -1252,10 +851,6 @@ def footer():
   <div class="footer-brand">
     <a href="https://bigloong.net" class="brand"><img class="brand-mark" src="/assets/img/favicon.png" alt="Bigloong">bigloong</a>
     <p>Practical piano guides, clear tutorials and honest buying advice. Made for players who want to spend less time guessing and more time playing.</p>
-  </div>
-  <div class="footer-col">
-    <h4><a href="/tool/">Tools</a></h4>
-    <a href="/tool/free-online-metronome-for-piano/">Free metronome</a>
   </div>
   <div class="footer-col">
     <h4><a href="/blog/">Blog</a></h4>
@@ -1400,7 +995,6 @@ def build_home():
     <div class="hero-actions">
       <a href="/blog/" class="btn btn-primary">Browse piano guides <span>&rarr;</span></a>
       <a href="/video-tutorial/" class="btn btn-ghost">Watch video tutorials</a>
-      <a href="/tool/free-online-metronome-for-piano/" class="btn btn-ghost"><span aria-hidden="true">&#9835;</span> Try Online Free Metronome</a>
     </div>
   </div>
 </section>
@@ -1956,163 +1550,6 @@ def build_contact():
     write("contact/index.html", page("Contact Us | Bigloong", "Get in touch with Bigloong for guide requests, questions and feedback.",
           body, crumbs=crumbs, jsonld=ld_breadcrumb(crumbs), canonical="/contact-us/"))
 
-def build_metronome():
-    slug = "free-online-metronome-for-piano"
-    canonical = "/tool/%s/" % slug
-    title = "Free Online Metronome for Piano"
-    desc = "A free online metronome for piano practice. Set the tempo, time signature and subdivision, tap a beat and keep a steady rhythm with a clear digital click."
-    keywords = "online metronome, tempo music, online metronome free, digital metronome, piano metronome, metronome for rhythm, metronome clicker, metronome for piano"
-    tempo_rows = [
-        ("Larghissimo", "Very broad", "20 - 40"),
-        ("Largo", "Broad", "40 - 60"),
-        ("Adagio", "At ease", "60 - 80"),
-        ("Andante", "Flowing", "76 - 100"),
-        ("Moderato", "Moderate", "88 - 112"),
-        ("Allegro", "Lively", "112 - 160"),
-        ("Presto", "Very fast", "140 - 200"),
-    ]
-    rows = "".join(
-        f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in tempo_rows
-    )
-    presets = [(56, "Largo"), (72, "Andante"), (100, "Moderato"),
-               (128, "Allegro"), (168, "Presto")]
-    preset_html = "".join(
-        f'<button type="button" class="met-preset" data-bpm="{b}">{label} &middot; {b}</button>'
-        for b, label in presets
-    )
-    beats_opts = "".join(f'<option value="{i}"{" selected" if i==4 else ""}>{i}</option>' for i in range(1, 13))
-    # Visual subdivision picker: each option shows a music-note glyph so players
-    # can tell the note pattern at a glance (like metronome-online.com).
-    _note = '<svg viewBox="{vb}" fill="currentColor" aria-hidden="true">{g}</svg>'
-    sub_defs = [
-        ("quarter", "1 note", "Quarter &middot; 1 per beat",
-         "0 0 40 32", '<ellipse cx="14" cy="23" rx="4" ry="3" transform="rotate(-20 14 23)"/><rect x="17" y="5" width="1.7" height="18"/>'),
-        ("eighth", "2 notes", "Eighth &middot; 2 per beat",
-         "0 0 40 32", '<ellipse cx="8" cy="23" rx="3.6" ry="2.7" transform="rotate(-20 8 23)"/><ellipse cx="24" cy="23" rx="3.6" ry="2.7" transform="rotate(-20 24 23)"/><rect x="11" y="5" width="1.5" height="18"/><rect x="27" y="5" width="1.5" height="18"/><rect x="11" y="5" width="17.5" height="3"/>'),
-        ("triplet", "3 notes", "Triplet &middot; 3 per beat",
-         "0 0 40 34", '<text x="20" y="8" font-size="10" text-anchor="middle" font-family="sans-serif">3</text><ellipse cx="5" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 5 25)"/><ellipse cx="18" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 18 25)"/><ellipse cx="31" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 31 25)"/><rect x="8" y="10" width="1.4" height="15"/><rect x="21" y="10" width="1.4" height="15"/><rect x="34" y="10" width="1.4" height="15"/><rect x="8" y="10" width="27" height="3"/>'),
-        ("sixteenth", "4 notes", "Sixteenth &middot; 4 per beat",
-         "0 0 42 32", '<ellipse cx="5" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 5 25)"/><ellipse cx="14" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 14 25)"/><ellipse cx="23" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 23 25)"/><ellipse cx="32" cy="25" rx="3.4" ry="2.6" transform="rotate(-20 32 25)"/><rect x="8" y="11" width="1.4" height="14"/><rect x="17" y="11" width="1.4" height="14"/><rect x="26" y="11" width="1.4" height="14"/><rect x="35" y="11" width="1.4" height="14"/><rect x="8" y="6" width="28" height="2.6"/><rect x="8" y="10" width="28" height="2.6"/>'),
-        ("shuffle", "Swing", "Shuffle / swing",
-         "0 0 42 32", '<ellipse cx="10" cy="23" rx="4" ry="3" transform="rotate(-20 10 23)"/><circle cx="18" cy="22" r="1.4"/><ellipse cx="27" cy="23" rx="3.6" ry="2.7" transform="rotate(-20 27 23)"/><rect x="13" y="5" width="1.6" height="18"/><rect x="30" y="5" width="1.5" height="12"/><path d="M30 5 q4 3 0 6" fill="none" stroke="currentColor" stroke-width="1.4"/>'),
-    ]
-    sub_picker = "".join(
-        f'<button type="button" class="met-sub-opt{" active" if v=="quarter" else ""}" data-sub="{v}" '
-        f'aria-pressed="{"true" if v=="quarter" else "false"}" title="{lbl}">'
-        f'<span class="met-sub-ico">{_note.format(vb=vb, g=g)}</span>'
-        f'<span class="met-sub-lbl">{n}</span></button>'
-        for v, n, lbl, vb, g in sub_defs
-    )
-    sound_opts = "".join(
-        f'<option value="{v}"{" selected" if v=="click" else ""}>{lbl}</option>'
-        for v, lbl in [("click", "Classic click"), ("wood", "Wood block"), ("beep", "Soft beep")]
-    )
-    faqs = [
-        ("How do I use this online metronome?",
-         "Press Start, then set a speed in beats per minute (BPM) with the slider or the + and - buttons. Choose how many beats are in a bar, pick a subdivision if you want to hear eighth notes or triplets, and play along. Tap the TAP button several times to let the tool work out a tempo for you."),
-        ("What tempo should a beginner piano player use?",
-         "Start well below the speed printed on the score. If a piece is marked at 120 BPM, begin around 60 BPM and increase in steps of 10 to 20 only after three clean repeats. Slow practice with a piano metronome builds even fingers far faster than rushing."),
-        ("Does this metronome work on my phone?",
-         "Yes. This is an online metronome free to use in any modern browser, including Chrome, Safari and Firefox on phones and tablets. For the best result, turn your device volume up and place it near the piano."),
-        ("Should I always practise with a metronome?",
-         "Not all the time. Use a metronome for rhythm when you are learning a new piece, ironing out a tricky bar or building speed on scales. Once the notes are steady, play without it so you can shape the music freely."),
-    ]
-    faq_html = "".join(
-        f'<div class="faq-item"><button type="button" class="faq-q">{q}<span class="plus">+</span></button>'
-        f'<div class="faq-a"><p>{a}</p></div></div>' for q, a in faqs
-    )
-    body = f'''<main class="met-body">
-<section class="page-intro met-hero"><div class="wrap met-hero-grid">
-  <div class="met-hero-copy">
-    <span class="eyebrow">Practice tool</span>
-    <h1>Free Online Metronome for Piano</h1>
-    <p class="lede">Keep a steady pulse while you practise. Set any tempo, choose your time signature and let this digital metronome click the beat for you. No sign-up, no download, entirely free.</p>
-  </div>
-  <div class="met-hero-visual">
-    <img src="{img_ver('/assets/img/metronome/metronome-demo.gif')}" alt="The Bigloong online metronome being set to a new tempo and started" width="600" height="420">
-  </div>
-</div></section>
-
-<section class="section" style="padding-top:0"><div class="wrap">
-<div class="met-stage" id="metStage">
-<div class="met-toolbar">
-  <button type="button" class="met-fullscreen" id="fullscreenBtn" aria-label="Open fullscreen mode">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
-    <span class="met-fs-label">Open Fullscreen</span>
-  </button>
-</div>
-<div class="met-app" id="metronomeApp">
-  <div class="met-screen">
-    <span class="met-tempo-name" id="tempoName">Allegretto</span>
-    <div class="met-bpm-row">
-      <button type="button" class="met-step" id="bpmDown" aria-label="Decrease tempo">&minus;</button>
-      <div><input type="text" inputmode="numeric" class="met-bpm" id="bpmNumber" value="100" maxlength="3" aria-label="Tempo in beats per minute, type a number"><span class="met-bpm-unit">BPM</span></div>
-      <button type="button" class="met-step" id="bpmUp" aria-label="Increase tempo">+</button>
-    </div>
-    <div class="met-beats" id="beatDots"></div>
-  </div>
-  <div class="met-controls">
-    <div class="met-actions">
-      <button type="button" class="btn met-play" id="playBtn">Start</button>
-      <button type="button" class="btn met-tap" id="tapBtn">Tap tempo</button>
-    </div>
-    <input type="range" class="met-slider" id="bpmRange" min="20" max="260" value="100" aria-label="Tempo in beats per minute">
-    <div class="met-presets" id="tempoPresets">{preset_html}</div>
-    <div class="met-grid">
-      <div class="met-field"><label for="beatsSel">Beats per bar</label><select id="beatsSel">{beats_opts}</select></div>
-      <div class="met-field met-field-sub"><label id="subSelLabel">Subdivision</label><div class="met-sub-picker" id="subPicker" role="group" aria-labelledby="subSelLabel">{sub_picker}</div></div>
-      <div class="met-field"><label for="soundSel">Click sound</label><select id="soundSel">{sound_opts}</select></div>
-      <div class="met-field"><label for="volumeRange">Volume</label><div class="met-vol"><input type="range" id="volumeRange" min="0" max="100" value="70" aria-label="Volume"></div></div>
-      <div class="met-field"><label for="timerMin">Practice timer (minutes, optional)</label><input type="number" id="timerMin" min="1" max="180" step="1" placeholder="e.g. 10"></div>
-      <div class="met-field"><label>Accent the first beat</label><div class="met-check"><input type="checkbox" id="accentChk" checked><label for="accentChk">Emphasise beat 1 of each bar</label></div></div>
-    </div>
-    <p class="met-hint">Tip: press Space to start or stop, and T to tap a tempo.</p>
-    <p class="met-timer-info" id="timerInfo"></p>
-  </div>
-</div>
-</div>
-</div></section>
-
-<section class="section"><div class="wrap"><article class="prose prose-page">
-  <span class="eyebrow">Practice guide</span>
-  <h2>Why practise with a metronome?</h2>
-  <p>A metronome gives you an honest, unchanging pulse to play against. When you learn piano by ear alone, it is easy to rush the easy bars and slow down the hard ones without noticing. A steady click removes that guesswork and shows you exactly where your timing drifts. Used regularly, a piano metronome builds the internal sense of rhythm that makes playing feel relaxed and confident.</p>
-  <p>Beginners often worry that a click will make their playing sound mechanical. It can, if you keep it on forever. The point is to use it for a focused stretch of practice, then switch it off and play the phrase musically. Think of it as a training wheel: useful while you are learning balance, removed once you can ride on your own.</p>
-
-  <h2>How to use this piano metronome</h2>
-  <p>Set a speed you can control, press Start and play along with the click. The first beat of each bar is accented by default so you can hear where the measure begins. If you are working on rhythm patterns rather than whole bars, add a subdivision such as eighth notes or triplets - the metronome clicker will then mark the smaller beats inside each pulse.</p>
-  <p>Use the TAP button when you already have a tempo in mind: tap it a few times at the speed you want and the tool calculates the average for you. The practice timer is handy for short, focused sessions - set five or ten minutes and stop when it is up.</p>
-
-  <h2>Common tempo markings</h2>
-  <p>Classical scores describe tempo music with Italian terms instead of numbers. The table below is a quick guide to match a marking to a BPM range on this online metronome.</p>
-  <table class="met-tempo-table"><thead><tr><th>Marking</th><th>Meaning</th><th>BPM</th></tr></thead><tbody>{rows}</tbody></table>
-
-  <h2>Frequently asked questions</h2>
-  <div class="faq-list">{faq_html}</div>
-
-  <h2>Keep practising</h2>
-  <p>Once the click feels comfortable, put it to work on real material. Our <a href="/blog/piano-finger-exercises-for-beginners/">piano finger exercises for beginners</a> and <a href="/blog/how-to-read-sheet-music-piano/">guide to reading sheet music</a> pair well with a metronome. For the bigger picture, see <a href="/blog/how-to-start-learning-piano/">how to start learning piano</a>.</p>
-</article></div></section>
-</main>
-<script src="/assets/js/metronome.js?v={MET_VER}"></script>'''
-    crumbs = [("Home", "/"), ("Tools", None), ("Metronome", None)]
-    jsonld = ld_breadcrumb(crumbs)
-    jsonld += '''<script type="application/ld+json">''' + json.dumps({
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Free Online Metronome for Piano",
-        "url": "https://" + SITE + canonical,
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Any (web browser)",
-        "description": desc,
-        "isAccessibleForFree": True,
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-        "featureList": "Adjustable BPM 20-260 with direct number entry, time signature, note subdivisions, tap tempo, accent, volume, practice timer, visual beat indicator, fullscreen mode"
-    }, ensure_ascii=False) + '''</script>'''
-    write("tool/" + slug + "/index.html", page(
-        title + " | Bigloong", desc, body, crumbs=crumbs, jsonld=jsonld,
-        keywords=keywords, canonical=canonical))
-
 def advice_form():
     """Reusable 'send us advice' band. Layout/copy follow a feedback card:
     uppercase labels, textarea, optional email and a Send button. Colours keep
@@ -2191,27 +1628,12 @@ FIRST_PUBLISHED = {
     "/video-tutorial/how-to-play-runaway-on-piano/": "2026-11-25",
     # 2026-11-26 batch
     "/blog/piano-keyboard-layout/": "2026-11-26",
-    "/faq/how-many-keys-are-on-a-piano/": "2026-11-26",
     # 2026-11-27 batch
-    "/blog/learn-all-about-the-g-major-piano-scale/": "2026-11-27",
-    "/blog/what-is-harmony-in-music/": "2026-11-27",
-    "/video-tutorial/how-to-play-on-piano-jingle-bells/": "2026-11-27",
     # 2026-11-29 batch
-    "/blog/free-beginner-piano-sheet-music-for-adults/": "2026-11-29",
-    "/blog/who-invented-the-piano/": "2026-11-29",
-    "/video-tutorial/how-to-play-mary-had-a-little-lamb-on-piano/": "2026-11-29",
     # 2026-11-30 batch
-    "/blog/when-was-the-piano-invented/": "2026-11-30",
-    "/faq/how-much-do-kawai-upright-pianos-weigh/": "2026-11-30",
     # 2026-11-30 tool
-    "/tool/free-online-metronome-for-piano/": "2026-11-30",
     # 2026-12-01 batch
-    "/blog/best-piano-app/": "2026-12-01",
-    "/blog/how-to-play-easy-songs-on-piano/": "2026-12-01",
-    "/video-tutorial/how-to-play-megalovania-on-piano/": "2026-12-01",
     # 2026-12-02 batch
-    "/blog/how-to-play-simple-piano-tunes/": "2026-12-02",
-    "/video-tutorial/how-to-play-bohemian-rhapsody-on-piano/": "2026-12-02",
 }
 
 def _sitemap_priority(u):
@@ -2229,7 +1651,6 @@ def build_sitemap():
     urls += ["/faq/%s/" % f["slug"] for f in FAQS]
     urls += ["/faq/%s/" % f["slug"] for f in FAQ_ARTICLES]
     urls += ["/video-tutorial/%s/" % v["slug"] for v in VIDEOS]
-    urls += ["/tool/free-online-metronome-for-piano/"]
     entries = "".join(
         f"  <url><loc>https://{SITE}{u}</loc><lastmod>{FIRST_PUBLISHED.get(u, '2026-11-19')}</lastmod>"
         f"<priority>{_sitemap_priority(u)}</priority></url>\n"
@@ -2273,7 +1694,6 @@ def main():
     build_privacy()
     build_terms()
     build_contact()
-    build_metronome()
     build_404()
     build_sitemap()
     build_aliases()
