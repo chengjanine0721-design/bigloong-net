@@ -6,7 +6,7 @@
 
 | 项 | 内容 |
 | --- | --- |
-| 删除范围 | blog×8、faq×2、video-tutorial×4、tool×1（metro­nome 工具页），共 15 个页面 |
+| 删除范围 | blog×8、faq×2、video-tutorial×4、tool×1（metronome 工具页），共 15 个页面 |
 | 代码 | commit `8f46335`：`build.py` 移除 POSTS 8 条 / FAQ_ARTICLES 2 条 / VIDEOS 4 条；删掉 `build_metronome()` 及其调用、`MET_VER`；页眉下拉、页脚 Tools 栏、首页 hero CTA 里的 metronome 链接全部去掉；`build_sitemap()` 去掉 tool URL；FIRST_PUBLISHED 清掉对应 15 行 |
 | 资源 | 删除 10 个 `_xxx_body.html` 正文模板、8 张 blog 封面、`assets/js/metronome.js`、`assets/img/metronome/metronome-demo.gif`、`tools/make_metronome_gif.py`，以及 15 个已生成的页面目录 |
 | 重新构建 | `python build.py` 全量重生成；sitemap.xml 由 53 条变 38 条，与已收录清单完全一致；站内链接自检 0 死链 |
