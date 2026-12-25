@@ -853,21 +853,21 @@ def footer():
     <p>Practical piano guides, clear tutorials and honest buying advice. Made for players who want to spend less time guessing and more time playing.</p>
   </div>
   <div class="footer-col">
-    <h4><a href="/blog/">Blog</a></h4>
+    <div class="footer-title"><a href="/blog/">Blog</a></div>
     <a href="/blog/how-to-start-learning-piano/">Start learning piano</a>
     <a href="/blog/how-much-does-a-piano-cost/">Piano prices</a>
     <a href="/blog/piano-finger-exercises-for-beginners/">Finger exercises</a>
     <a href="/blog/how-to-read-sheet-music-piano/">Read sheet music</a>
   </div>
   <div class="footer-col">
-    <h4><a href="/faq/">Video Tutorial</a></h4>
+    <div class="footer-title"><a href="/faq/">Video Tutorial</a></div>
     <a href="/video-tutorial/how-to-play-twinkle-twinkle-little-star-on-the-piano/">Twinkle Twinkle</a>
     <a href="/video-tutorial/how-to-play-happy-birthday-on-piano/">Happy Birthday</a>
     <a href="/video-tutorial/finding-middle-c-on-piano/">Finding middle C</a>
     <a href="/video-tutorial/how-to-play-erika-on-piano/">Play Erika</a>
   </div>
   <div class="footer-col">
-    <h4>About Bigloong</h4>
+    <div class="footer-title">About Bigloong</div>
     <a href="/about-us/">About us</a>
     <a href="/contact-us/">Contact us</a>
     <a href="/privacy/">Privacy</a>
@@ -918,7 +918,7 @@ def fmt_date(iso):
     return f"{_MONTHS[int(m) - 1]} {int(d)}, {y}"
 
 
-def post_card(p, show_date=False):
+def post_card(p, show_date=False, heading=True):
     cover = p.get("cover_img")
     if cover:
         thumb = (f'<div class="post-thumb post-thumb-cover">'
@@ -930,10 +930,14 @@ def post_card(p, show_date=False):
                  f'<span class="thumb-emoji">{p["emoji"]}</span></div>')
     date_html = (f'<time class="post-date" datetime="{p["date"]}">{fmt_date(p["date"])}</time>'
                  if show_date else "")
+    if heading:
+        title_tag = f'<h3><a href="/blog/{p["slug"]}/">{p["title"]}</a></h3>'
+    else:
+        title_tag = f'<div class="post-title"><a href="/blog/{p["slug"]}/">{p["title"]}</a></div>'
     return f'''<article class="post-card">
   {thumb}
   <div class="post-body">
-    <h3><a href="/blog/{p['slug']}/">{p['title']}</a></h3>
+    {title_tag}
     <p>{p['desc']}</p>
     <div class="post-meta">
       <img class="author" src="/assets/img/author-avatar.png" alt="Alice Baker">
@@ -958,7 +962,7 @@ def related_cards(slug, n=3):
         return ""
     idx = next((i for i, p in enumerate(POSTS) if p["slug"] == slug), 0)
     picked = [others[(idx + k) % len(others)] for k in range(min(n, len(others)))]
-    return "".join(post_card(p) for p in picked)
+    return "".join(post_card(p, heading=False) for p in picked)
 
 
 # ---------------------------- pages ----------------------------
@@ -981,7 +985,7 @@ def build_home():
         <span class="video-tag">{v['tag']}</span>
       </div>
       <div class="video-info">
-        <h4 class="video-title">{v['title']}</h4>
+        <div class="video-title">{v['title']}</div>
         <span class="video-channel">{v['channel']}</span>
       </div>
     </a>''' for v in videos)
@@ -1115,14 +1119,14 @@ def build_article(p):
   <aside class="article-side">
     {cover_block}
     <div class="toc"><div class="toc-box">
-      <h4>On this page</h4>
+      <div class="toc-title">On this page</div>
       {toc_html}
     </div></div>
   </aside>
 </div>
 </div></section>
 <section class="section section-soft"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Keep exploring</span><h2>Related Articles</h2></div>
+  <div class="section-head"><span class="eyebrow">Keep exploring</span><div class="section-title">Related Articles</div></div>
   <div class="grid grid-3">{related_cards(slug)}</div>
 </div></section>
 </main>'''
@@ -1218,7 +1222,7 @@ def build_faq_detail(f):
     <h1>{f['q']}</h1>
     <div class="article-meta"><img class="author" src="/assets/img/author-avatar.png" alt="Alice Baker"><span>By {AUTHOR}</span></div>
     <div class="prose"><p class="article-lead">{f['a']}</p></div>
-    <div class="related-box"><h4>Related questions</h4>{related_html}</div>
+    <div class="related-box"><div class="related-title">Related questions</div>{related_html}</div>
   </div>
 </div>
 </div></section>
@@ -1268,7 +1272,7 @@ def build_faq_article(f):
   <aside class="article-side">
     {cover_block}
     <div class="toc"><div class="toc-box">
-      <h4>On this page</h4>
+      <div class="toc-title">On this page</div>
       {toc_html}
     </div></div>
   </aside>
@@ -1338,7 +1342,7 @@ def related_video_cards(slug, n=3):
         cards += f'''<article class="post-card">
   {video_thumb(x)}
   <div class="post-body">
-    <h3><a href="/video-tutorial/{x['slug']}/">{x['title']}</a></h3>
+    <div class="post-title"><a href="/video-tutorial/{x['slug']}/">{x['title']}</a></div>
     <p>{x['desc']}</p>
     <div class="post-meta"><img class="author" src="/assets/img/author-avatar.png" alt="Alice Baker"><span>{AUTHOR}</span></div>
     <a class="read-link" href="/video-tutorial/{x['slug']}/">Watch tutorial <span class="arrow">&rarr;</span></a>
@@ -1453,7 +1457,7 @@ def build_video_detail(v):
 </div>
 </div></section>
 <section class="section section-soft"><div class="wrap">
-  <div class="section-head"><span class="eyebrow">Keep exploring</span><h2>Related Video Tutorials</h2></div>
+  <div class="section-head"><span class="eyebrow">Keep exploring</span><div class="section-title">Related Video Tutorials</div></div>
   <div class="grid grid-3">{related_video_cards(slug)}</div>
 </div></section>
 </main>'''
@@ -1531,9 +1535,9 @@ def build_contact():
       <span class="eyebrow">Get in touch</span>
       <h2>We are here to help</h2>
       <p style="margin-bottom:30px">Whether you are choosing a piano or want to suggest a topic, send a message and we will get back to you as soon as we can.</p>
-      <div class="info-item"><div class="info-ico">&#9993;</div><div><h4>Email</h4><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div></div>
-      <div class="info-item"><div class="info-ico">&#128218;</div><div><h4>Guide requests</h4><p>Tell us the topic and what you need help with.</p></div></div>
-      <div class="info-item"><div class="info-ico">&#128337;</div><div><h4>Response time</h4><p>Usually within two working days.</p></div></div>
+      <div class="info-item"><div class="info-ico">&#9993;</div><div><div class="info-title">Email</div><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div></div>
+      <div class="info-item"><div class="info-ico">&#128218;</div><div><div class="info-title">Guide requests</div><p>Tell us the topic and what you need help with.</p></div></div>
+      <div class="info-item"><div class="info-ico">&#128337;</div><div><div class="info-title">Response time</div><p>Usually within two working days.</p></div></div>
     </div>
     <form class="form-card" id="contactForm">
       <div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Jane Doe" required></div>
