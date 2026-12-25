@@ -1,5 +1,17 @@
 # bigloong.net 发布台账
 
+## 2026-12-25 页面内容优化：/blog/how-to-read-sheet-music-piano/
+
+| 项 | 内容 |
+| --- | --- |
+| 依据 | 飞书优化记录文档 `ZC3vdVl9DoF1ljx6QwbcBSVbnNd`（12-25 最新版，含加粗与换图） |
+| 正文 | `_read_sheet_music_body.html` 全量重写：1240 词 → 约 2300 词；7 个 H2 + 7 个正文 H3 + 3 个 FAQ；3 张 HTML 表格（谱号线间音名表 / 音符时值表含 UK name / 目标-读谱需求表）；3 张配图（1200x480 PNG）；内链 5 处（finding-middle-c 视频、piano-keyboard-layout、how-to-play-twinkle-twinkle 视频、how-to-play-chords-on-piano、how-to-start-learning-piano） |
+| 排版约定 | 导语 `.article-lead`；Quick answer（含 4 步列表 + 收尾句）整体放 `.price-callout`；图片 `.article-figure` + figcaption 同 alt；表格 `.price-table`；FAQ 沿用 `.faq-item` 手风琴；加粗严格照文档（未额外加关键词加粗） |
+| Meta | seo_title / full_h1 不变；desc 换成文档新版（find notes and middle C…one line, one hand at a time.）；keywords 沿用原 5 个；read 11 → 13 min read；date 仍 2026-11-19（sitemap lastmod 锁定不动，仍 38 条） |
+| 结构化数据 | Article `datePublished` 2026-11-19 不变，`dateModified` 2026-12-25（build.py 新增可选 `updated` 字段，`build_article` 改为 `p.get("updated", p["date"])`，其他文章缺省仍取 date）；FAQPage 3 问与页面可见 FAQ 一致 |
+| 图片资产 | 新增 `assets/img/how-to-read-sheet-music-piano/` 下 `middle-c-grand-staff.png`、`note-lengths-chart.png`、`twinkle-first-bars.png`；旧图 `find-middle-c-on-piano.webp` 保留（best-easy-piano-songs、piano-keyboard-layout 仍在引用）；封面 `cover.jpg` 未换 |
+| 其他 | 文档 block 39 "bottom numbe" 加粗断字已修正为 <strong>bottom number</strong>；文档 block 23/24 重复句按用户已删版处理；结尾停在 FAQ（无 conclusion 段） |
+
 ## 2026-12-22 删除 15 个未收录页面
 
 依据 2026-12-22 收录对账（sitemap 53 条 vs 已收录 38 条，未收录 15 条），全站下线这 15 个未收录页面并清除其全部内链入口。
