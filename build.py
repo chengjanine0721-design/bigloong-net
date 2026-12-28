@@ -169,6 +169,7 @@ POSTS = [
             ("left-hand-patterns", "What the Left Hand Can Play"),
             ("how-many-chords", "How Many Chords Do You Need?"),
             ("faq", "FAQ"),
+            ("start-with-one-chord-today", "Start With One Chord Today"),
         ],
         "faqs": [
             ("How long does it take to play chords smoothly", "There is no reliable timeline. Some teaching sites suggest a single pair of chords may take a few days to a few weeks of short practice. Consistency matters more than session length."),

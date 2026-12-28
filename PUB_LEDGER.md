@@ -11,6 +11,7 @@
 | 结构化数据 | Article `datePublished` 2026-11-20 不变，`dateModified` 2026-12-28（updated 字段）；FAQPage 5 问与可见 FAQ 一致 |
 | 内链 | 文档里 4 处纯文本提及改成了站内链接：piano keyboard layout guide、Happy Birthday piano tutorial、guide to reading sheet music for piano、music theory basics for piano guide |
 | 图片资产 | 新增 `assets/img/how-to-play-chords-on-piano/four-triad-types.png`、`first-four-chords-fingering.png`；封面 `cover.jpg` 未换（旧版正文里用 cover 当插图的那张已随重写移除） |
+| 补充（12-28 晚） | 结尾段前补回 H2「Start With One Chord Today」（`id=start-with-one-chord-today`，与旧版结构一致），目录 toc 同步为 10 条；h2 9→10 |
 
 ## 2026-12-25 页面内容优化：/blog/how-to-read-sheet-music-piano/
 
