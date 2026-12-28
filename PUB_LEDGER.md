@@ -1,5 +1,17 @@
 # bigloong.net 发布台账
 
+## 2026-12-28 页面内容优化：/blog/how-to-play-chords-on-piano/
+
+| 项 | 内容 |
+| --- | --- |
+| 依据 | 飞书优化记录文档 `PbHqdSozQo79YYxBmFYcvbHtnAL`（新正文为文档 block 04–81，其后「原文：」为旧页参考） |
+| 正文 | `_chords_body.html` 全量重写：约 1517 词 → 约 1970 词；9 个 H2（含 FAQ）+ 2 个正文 H3 + 5 个 FAQ；4 个 HTML 表格（和弦四类型半音表 / 起步四和弦指法表 / 和弦符号表 / 左手伴奏型表）；2 张配图（1200x480 PNG）；4 处内链 |
+| 排版 | 导语 `.article-lead`；Quick answer 放 `.price-callout`；图片 alt 用文档「Image ALT：」行（该行本身不入正文），figcaption 用图片下说明句；表格 `.price-table`；FAQ `.faq-item` 手风琴；加粗完全照文档保持原样，未额外添加 |
+| Meta | 文档未给新 meta，seo_title / full_h1 / desc / keywords 沿用原值（H1 与 seo_title 原本已对齐文档标题）；read 11 → 13 min read；date 仍 2026-11-20（sitemap lastmod 不动，仍 38 条） |
+| 结构化数据 | Article `datePublished` 2026-11-20 不变，`dateModified` 2026-12-28（updated 字段）；FAQPage 5 问与可见 FAQ 一致 |
+| 内链 | 文档里 4 处纯文本提及改成了站内链接：piano keyboard layout guide、Happy Birthday piano tutorial、guide to reading sheet music for piano、music theory basics for piano guide |
+| 图片资产 | 新增 `assets/img/how-to-play-chords-on-piano/four-triad-types.png`、`first-four-chords-fingering.png`；封面 `cover.jpg` 未换（旧版正文里用 cover 当插图的那张已随重写移除） |
+
 ## 2026-12-25 页面内容优化：/blog/how-to-read-sheet-music-piano/
 
 | 项 | 内容 |
