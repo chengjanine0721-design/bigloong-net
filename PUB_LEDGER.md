@@ -12,6 +12,7 @@
 | 内链 | 文档里 3 处纯文本提及改成了站内链接：find middle C（/video-tutorial/finding-middle-c-on-piano/）、reading sheet music for piano（/blog/how-to-read-sheet-music-piano/）、how many keys are on a piano（/faq/how-many-keys-on-a-piano/，补尾斜杠） |
 | 图片资产 | 新增 `assets/img/piano-keyboard-layout/` 下 `labeled-88-key-piano-keyboard-chart-with-middle-c.png`、`blank-88-key-piano-keyboard-chart-for-practice.png`、`middle-c-piano-keyboard-landmark-groups.png`；旧图未删（其它文章仍引用 `how-to-start-learning-piano/black-and-white-keys-on-a-piano-keyboard.webp`、`how-to-read-sheet-music-piano/find-middle-c-on-piano.webp`）；封面 `cover.jpg` 未换 |
 | 其他 | 文档 block 40 标题拼写错误「Keyoards of Different Sizes」已修正为「Keyboards of Different Sizes」（H2 与目录同步） |
+| 补充（12-30 上午） | 3 张配图补 figcaption：图1 Labeled 88-key piano keyboard chart / 图2 Blank piano keyboard chart for practice / 图3 Middle C and black-key landmarks |
 
 ## 2026-12-28 页面内容优化：/blog/how-to-play-chords-on-piano/
 
