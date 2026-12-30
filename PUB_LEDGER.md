@@ -13,7 +13,7 @@
 | 图片资产 | 新增 `assets/img/piano-keyboard-layout/` 下 `labeled-88-key-piano-keyboard-chart-with-middle-c.png`、`blank-88-key-piano-keyboard-chart-for-practice.png`、`middle-c-piano-keyboard-landmark-groups.png`；旧图未删（其它文章仍引用 `how-to-start-learning-piano/black-and-white-keys-on-a-piano-keyboard.webp`、`how-to-read-sheet-music-piano/find-middle-c-on-piano.webp`）；封面 `cover.jpg` 未换 |
 | 其他 | 文档 block 40 标题拼写错误「Keyoards of Different Sizes」已修正为「Keyboards of Different Sizes」（H2 与目录同步） |
 | 补充（12-30 上午） | 3 张配图补 figcaption：图1 Labeled 88-key piano keyboard chart / 图2 Blank piano keyboard chart for practice / 图3 Middle C and black-key landmarks |
-| 补充（12-30 下午） | 空白练习键盘说明句后接 PDF 下载入口：正文改为「…check them against the labeled chart, or <a href="/assets/pdf/blank-piano-keyboard-chart.pdf" download>click to download the printable PDF</a> and work on paper.」；新增静态文件 `assets/pdf/blank-piano-keyboard-chart.pdf`（单页 A4，Pillow 300dpi 排版 + 最小 PDF 封装；标题 Blank Piano Keyboard Chart、嵌入空白 88 键 PNG、使用提示、可剪下答案尺）；生成脚本 `.tmp_gh/kbl_pdf/make_pdf.py`；无需后端/JS；H 框架、FAQPage、sitemap 均未变 |
+| 补充（12-30 下午） | 空白练习键盘说明句后接 PDF 下载入口：正文改为「A blank version is included for practice. Fill in the names from memory, then check them against the labeled chart. Or <a href="/assets/pdf/blank-piano-keyboard-chart.pdf" download>click to download the printable PDF</a> and work on paper.」（PDF 句按用户要求单独成句）；新增静态文件 `assets/pdf/blank-piano-keyboard-chart.pdf`（单页 A4，Pillow 300dpi 排版 + 最小 PDF 封装；标题 Blank Piano Keyboard Chart、嵌入空白 88 键 PNG、使用提示、可剪下答案尺）；生成脚本 `.tmp_gh/kbl_pdf/make_pdf.py`；无需后端/JS；H 框架、FAQPage、sitemap 均未变 |
 
 ## 2026-12-28 页面内容优化：/blog/how-to-play-chords-on-piano/
 
