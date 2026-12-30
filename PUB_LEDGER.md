@@ -1,5 +1,18 @@
 # bigloong.net 发布台账
 
+## 2026-12-30 页面内容优化：/blog/piano-keyboard-layout/
+
+| 项 | 内容 |
+| --- | --- |
+| 依据 | 飞书优化记录文档 `Bc79djRGWoKlafxzVo0cx3rZntd`（新正文为文档 block 05–75，其后「原文」段为旧页参考） |
+| 正文 | `_piano_keyboard_layout_body.html` 全量重写：约 1408 词 → 约 1857 词；11 个正文 H2 + 1 个 FAQ H2（共 12 个 H2）、0 个正文 H3 + 5 个 FAQ（手风琴内为 div，不入 H 大纲）；1 个 HTML 表格（88/76/61/49/37/32/25 键尺寸对照表）；3 张配图（1200x480 PNG）；3 处内链 |
+| 排版 | 导语 `.article-lead`；Quick answer 放 `.price-callout`；Quick reference 也放 `.price-callout`；Tip 行放 `.note`；图片 `.article-figure`（alt 用文档「Image ALT：」行，图下说明句照原样作为紧随正文段落，未重复作 figcaption）；表格 `.price-table`；FAQ `.faq-item` 手风琴；加粗完全照文档 |
+| Meta | 文档开头给出新 H1 / 新 desc（Piano Keyboard Layout: Keys, Notes and a Labeled Diagram / Understand the piano keyboard layout…），seo_title 同步改为新标题；卡片短标题 title 保留原值；keywords 沿用原 9 个；read 仍 12 min read；date 仍 2026-11-26；新增 updated 2026-12-30（sitemap lastmod 不动，仍 38 条） |
+| 结构化数据 | Article `datePublished` 2026-11-26 不变，`dateModified` 2026-12-30；Article headline 用新 full_h1；FAQPage 5 问与可见 FAQ 一致（How many keys does a piano have / Is middle C C3 or C4 / Is a 61-key keyboard enough for a beginner / Why is there no black key between E and F / Can I print a labeled piano keyboard） |
+| 内链 | 文档里 3 处纯文本提及改成了站内链接：find middle C（/video-tutorial/finding-middle-c-on-piano/）、reading sheet music for piano（/blog/how-to-read-sheet-music-piano/）、how many keys are on a piano（/faq/how-many-keys-on-a-piano/，补尾斜杠） |
+| 图片资产 | 新增 `assets/img/piano-keyboard-layout/` 下 `labeled-88-key-piano-keyboard-chart-with-middle-c.png`、`blank-88-key-piano-keyboard-chart-for-practice.png`、`middle-c-piano-keyboard-landmark-groups.png`；旧图未删（其它文章仍引用 `how-to-start-learning-piano/black-and-white-keys-on-a-piano-keyboard.webp`、`how-to-read-sheet-music-piano/find-middle-c-on-piano.webp`）；封面 `cover.jpg` 未换 |
+| 其他 | 文档 block 40 标题拼写错误「Keyoards of Different Sizes」已修正为「Keyboards of Different Sizes」（H2 与目录同步） |
+
 ## 2026-12-28 页面内容优化：/blog/how-to-play-chords-on-piano/
 
 | 项 | 内容 |
