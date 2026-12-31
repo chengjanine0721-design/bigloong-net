@@ -1,5 +1,18 @@
 # bigloong.net 发布台账
 
+## 2026-12-31 页面内容优化：/blog/piano-finger-exercises-for-beginners/
+
+| 项 | 内容 |
+| --- | --- |
+| 依据 | 飞书优化记录文档 `T1O7dIf8EoYdxHxtysHcQQnYnqc`（新正文为文档 block 13–126，block 129 起「原文」为旧页参考；block 1–8 是 4 个规划表，不入正文） |
+| 正文 | `_piano_exercises_body.html` 全量重写：约 1600 词 → 约 2600 词；8 个 H2（7 个正文 H2 + 1 个 FAQ H2）、7 个 H3、0 个 H4；5 个 HTML 表格；5 张配图（1200x480 PNG）；5 处内链 |
+| 排版 | 导语 `.article-lead`；Quick answer 放 `.price-callout`；图片 `.article-figure`（alt 用文档「ALT：」行，figcaption 用文档图下说明句）；表格 `.price-table`；FAQ `.faq-item` 手风琴；加粗完全照文档；结尾 H2「Start Small and Stay Consistent」按标题规范去掉加粗（标题本身已是粗体样式） |
+| 表格 | 5 个内嵌 sheet 块从 sheet API 读取（spreadsheet token `J45HsAEdRhwfHFtnpw2cxBf6nwc`，sheetId：HK3dVQ 五指指法表 / 5hh3nz 八度音阶指法表 / qIZzmd 和弦表 / k3ChzR 常见问题调整表 / Bsugen 两个练习安排表） |
+| Meta | 新 H1 = Piano Exercises for Beginners: What to Practice and How（full_h1）；desc 更新（slow scales → basic scales）；seo_title 沿用文档标题行 block 11 原值（未变）；卡片短标题 title 保留原值；keywords 未动；read 10 → 13 min read；date 仍 2026-11-22；新增 updated 2026-12-31（sitemap lastmod 不动，仍 38 条） |
+| 结构化数据 | Article `datePublished` 2026-11-22 不变，`dateModified` 2026-12-31；Article headline 用新 full_h1；FAQPage 3 问 → 6 问，与可见 FAQ 一致（能否不读谱练习 / 儿童与成人区别 / 能否增强手指力量 / 每天练多久 / 是否需要老师 / 多久见效） |
+| 内链 | 文档里 5 处纯文本提及改成站内链接：piano keyboard layout（/blog/piano-keyboard-layout/）、note values in sheet music（/blog/how-to-read-sheet-music-piano/）、piano chord fingerings（/blog/how-to-play-chords-on-piano/）、easy piano songs for beginners（/blog/best-easy-piano-songs-for-beginners/）、improving piano finger speed and dexterity（/blog/how-to-improve-piano-finger-speed-and-dexterity/） |
+| 图片资产 | 新增 `assets/img/piano-finger-exercises-for-beginners/` 下 `five-finger-patterns.png`、`single-note-rhythm-exercises.png`、`one-octave-c-major-scale.png`、`c-major-chord-broken-chord-arpeggio.png`、`two-hand-coordination-exercise.png`；旧图 `black-and-white-keys-on-a-piano-keyboard.webp`（原正文首图，来自 how-to-improve 目录）随重写移除引用；封面 `cover.jpg` 未换 |
+
 ## 2026-12-30 页面内容优化：/blog/piano-keyboard-layout/
 
 | 项 | 内容 |
